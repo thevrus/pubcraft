@@ -5,6 +5,14 @@ All notable changes to Pubcraft will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] — 2026-05-17
+
+### Fixed
+- `skills/pubcraft/SKILL.md` — frontmatter `description` value wrapped in single quotes. The unquoted value contained `Triggers: "write an article/blog post/guide", ...`, where the `: ` (colon-space) inside the value caused strict YAML parsers (js-yaml / gray-matter, used by the Vercel `skills` CLI and skills.sh) to fail parsing with "incomplete explicit mapping pair." Anthropic's lenient parser accepted it, so Claude.ai loaded the skill correctly, but the broken YAML had been silently blocking `skills add thevrus/pubcraft` from succeeding since at least v0.5.0. Single-quoting is the cleanest fix: the description has no apostrophes internally, so no escaping is needed. Description payload unchanged (1012 chars under the 1024-char Anthropic spec cap). Verified via `gray-matter` round-trip parse.
+
+### Why
+Attempting to register pubcraft with the skills.sh registry exposed the YAML defect. The Vercel `skills` CLI clones the repo, runs `parseSkillMd` (which calls `gray-matter`), and returns null on any parse failure — so the CLI reports "No skills found" rather than surfacing the YAML error. Quoting the description unblocks registry indexing. No content changes; this is a pure parser-compatibility patch.
+
 ## [0.6.0] — 2026-05-16
 
 ### Added — AI Features and Your Website guide (Search Central, May 2026)
