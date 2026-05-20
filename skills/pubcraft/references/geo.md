@@ -39,6 +39,21 @@ The practical consequences:
 - **Do *not* spin off separate thin pages for each sub-query.** Google explicitly calls this "scaled content abuse" in the same guide: "Don't create separate content for every possible variation [of queries]. High quantity of pages doesn't make a website higher quality." Consolidate sub-query coverage into one substantive page.
 - **The fan-out is why TL;DR-as-definition + 40–60 word answers under each H2 outperform monolithic prose.** Each sub-answer is an independent extraction candidate.
 
+**The eight sub-query types Google's patent names.** Use these as a checklist when planning H2 coverage. Each is a fan-out shape a single user query can spawn:
+
+1. **Alternative phrasing.** Same intent, different words ("how to fix lawn" ↔ "lawn repair").
+2. **Broader query.** Generalizes one step up ("crabgrass removal" → "weed control").
+3. **Narrower query.** Drills one step down ("weed control" → "crabgrass in zoysia").
+4. **Parallel query.** Sibling problem in the same parent ("fix bald patches" alongside "remove weeds").
+5. **Related query.** Adjacent topic the answer would touch ("best fertilizer" beside "how to fix a lawn").
+6. **Comparative query.** Option A vs. option B ("Scotts vs. Pennington seed").
+7. **Personalized query.** User-context-conditioned variant ("how to fix a lawn in Texas summer").
+8. **Implicit query.** Never typed, but needed to answer ("what time of year is it" before "when to plant grass seed").
+
+**The "hyper long-tail trap": 27% / 66%.** Empirical fan-out audits (higoodie, 2026) find only **27% of fan-out sub-queries are stable across runs**; **66% appear in just 1 of 10 runs** of the same head query. Targeting individual fan-out variants is therefore probabilistic, personalized, and a budget sink. Aggregate signals across 20–30 representative head queries instead and structure for the *stable themes*, not the long-tail variants. The 27%/66% spread is the strongest empirical case for pubcraft's existing rule against thin per-variant pages.
+
+**Google vs. OpenAI grounding behavior.** Google tends to ground a single claim with multiple sources (broad passage coverage wins); OpenAI tends to map one claim to one URL (one comprehensive source wins). The same article can be optimized for both: write self-contained passages *and* keep one canonical anchor page. If you have to choose, choose by which surface drives more of your conversions.
+
 ## What Google explicitly says you DO NOT need (May 2026 official guidance)
 
 Pubcraft has been advising this for a year on empirical grounds; Google's May 2026 guide now confirms it on the record. Quote Google's framing when a user pushes for any of these:
@@ -50,6 +65,10 @@ Pubcraft has been advising this for a year on empirical grounds; Google's May 20
 - **No inauthentic "mentions."** Google: "Seeking inauthentic 'mentions' across the web isn't as helpful." See § "Brand-mention optimization" below for the earned-vs-placed pattern and the FTC-liability angle.
 
 ## The four AI search surfaces (and how each picks citations)
+
+**Important scoping note**: Google's May 2026 *AI Features and Your Website* guidance applies to **Google's own AI surfaces** (AI Overviews, AI Mode). It does *not* speak for ChatGPT, Claude, Perplexity, Gemini, or Copilot, which use different retrieval stacks and different ranking inputs. When Google says "you don't need llms.txt / AI schema / chunking," that's true for Google. ChatGPT Search (Bing-backed), Perplexity (own crawler), and Claude (own web search) make their own decisions. Optimize for each surface separately; do not treat one vendor's stance as universal.
+
+
 
 1. **Google AI Overviews** — top-of-SERP generative answers. Heavily favors pages that already rank in the top 10 organic results, but adds its own re-ranking based on direct-answer extractability. **Practical implication:** rank organically *and* structure for snippet extraction (40–60 word direct answers under H2 questions).
 
@@ -147,11 +166,21 @@ Don't redesign for agents in 2026. Build so a 2027 retrofit is a config change, 
 
 ## Measurement
 
-You can't directly query "did Perplexity cite me?" at scale, but proxies work:
+You can't directly query "did Perplexity cite me?" at scale, but the five metrics below have working proxies and target ranges. Run them against the same 20–30 representative head queries each month so trend lines stay comparable.
 
-- **Manual prompt audits.** Run 20–50 queries representative of your ICP through ChatGPT Search, Perplexity, AI Overviews. Track: are you cited, by what URL, in what position?
-- **Referrer analytics.** ChatGPT, Perplexity, and Gemini referrers now show in Google Analytics 4 (`chatgpt.com`, `perplexity.ai`, `gemini.google.com`). Track sessions and conversions.
-- **Brand-mention monitoring.** Tools like Profound, Otterly.ai, and AthenaHQ specifically monitor LLM citations of your brand. Worth subscribing if GEO is a strategic channel.
+| Metric | What it measures | Target | How to measure |
+|---|---|---|---|
+| **Citation Rate** | % of tracked prompts where your content is cited | **15–25%** | Manual prompt audit across ChatGPT Search, Perplexity, Claude, AI Overviews |
+| **Share of Citations** | Your citations ÷ total citations in the AI answer | **20%+** | Same audit; count total citations per answer, divide |
+| **Position in Citation List** | Where you rank in the AI answer's source list | **Top 3** | Visible in Perplexity directly; for ChatGPT/AI Overviews, record manually |
+| **Passage Selection Rate** | Of pages retrieved by the AI, how often a *passage of yours* is selected for the final answer | **40%+** | Compare retrieved-but-not-quoted vs. retrieved-and-quoted across the audit |
+| **Topic Coverage Score** | % of identified fan-out themes your content addresses | **80%+** | Aggregate fan-outs across 20–30 head queries, map themes, audit which your pages answer |
+
+Instrumentation:
+
+- **Manual prompt audits.** Run the 20–30 head queries through ChatGPT Search, Perplexity, Claude, and AI Overviews monthly. Track all five metrics above per query, then average.
+- **Referrer analytics.** ChatGPT, Perplexity, Claude, and Gemini referrers now show in GA4 (`chatgpt.com`, `perplexity.ai`, `claude.ai`, `gemini.google.com`). Track sessions and conversions; that's what converts the citation work into dollars.
+- **Brand-mention monitoring.** Profound, Otterly.ai, and AthenaHQ automate the manual audit for the brand-mention surface. Worth subscribing once GEO is a strategic channel rather than a side bet.
 
 ## Verdict
 

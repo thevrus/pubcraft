@@ -41,6 +41,8 @@ Used in: `references/geo.md`, `references/style-guide.md`, `references/seo-artic
 | Source | Date | What it supports |
 |---|---|---|
 | **Princeton GEO study** ("GEO: Generative Engine Optimization," Aggarwal et al.) | 2024–2025 | Citation-magnet content patterns; statistics-with-context cited 3–4× more often. |
+| **higoodie** — "Query Fan-Out: How LLMs Reformulate Your Search" ([higoodie.com/blog/query-fan-out](https://higoodie.com/blog/query-fan-out/)) | 2026 | The eight sub-query types from Google's patent (Alternative, Broader, Narrower, Parallel, Related, Comparative, Personalized, Implicit); 27%/66% consistency stat (27% of fan-outs stable across runs, 66% appear in 1 of 10 runs) — empirical case against the hyper long-tail trap; Google-vs-OpenAI grounding asymmetry; five quantified citation metrics with target ranges (Citation Rate, Share of Citations, Position, Passage Selection Rate, Topic Coverage Score). |
+| **Mostafa ElBermawy** — "Did Google Just Kill AEO/GEO?" ([bermawy.com/blog/did-google-just-kill-aeo-geo](https://bermawy.com/blog/did-google-just-kill-aeo-geo)) | 2026 | The "Google's May 2026 guidance is Google-surface-specific, not universal" framing — ChatGPT, Claude, Perplexity have different retrieval stacks and don't follow Google's mythbusting list. Market validation context: $300M+ VC funding for pure-play AEO startups, HubSpot/xFunnel and Adobe/SEMrush acquisitions. |
 | **BrightEdge GEO benchmark** | 2025–2026 | LLM-citation patterns by content type. |
 | **Sedestral 2026** | 2026 | ChatGPT referrals convert at ~14.2% vs. ~2.8% for traditional organic. |
 | **Semrush** 10M-keyword AI Overview study | 2025 | 34.5% CTR decline at #1 organic when an AI Overview appears; AI Overviews trigger on 88% of informational queries. |

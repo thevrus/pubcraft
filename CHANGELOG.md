@@ -5,6 +5,21 @@ All notable changes to Pubcraft will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.2] — 2026-05-20
+
+### Added
+- `references/geo.md` § "Query fan-out" — the eight sub-query types from Google's patent (Alternative phrasing, Broader, Narrower, Parallel, Related, Comparative, Personalized, Implicit), each with a one-line example. Concrete checklist for planning H2 coverage instead of the prior "structure for sub-questions" abstraction.
+- `references/geo.md` § "Query fan-out" — the **27%/66% consistency statistic** (only 27% of fan-out sub-queries are stable across runs; 66% appear in just 1 of 10 runs of the same head query). Empirical case against chasing individual variants; reinforces the existing rule against thin per-variant pages. Names the failure mode the **"hyper long-tail trap."**
+- `references/geo.md` § "Query fan-out" — Google-vs-OpenAI grounding asymmetry (Google grounds one claim with multiple sources; OpenAI maps one claim to one URL). Practical implication: optimize for both, but if forced to choose, pick by conversion surface.
+- `references/geo.md` § "The four AI search surfaces" — scoping disclaimer noting Google's May 2026 *AI Features and Your Website* guidance is Google-surface-specific (AI Overviews, AI Mode) and does *not* speak for ChatGPT, Claude, Perplexity, Gemini, or Copilot. One vendor's "you don't need GEO" isn't universal.
+- `SOURCES.md` — higoodie's "Query Fan-Out: How LLMs Reformulate Your Search" (2026) and Mostafa ElBermawy's "Did Google Just Kill AEO/GEO?" (2026) added to the AI search / GEO section.
+
+### Changed
+- `references/geo.md` § "Measurement" — replaced qualitative-only measurement guidance with five quantified metrics in a table: Citation Rate (target 15–25%), Share of Citations (20%+), Position in Citation List (top 3), Passage Selection Rate (40%+), Topic Coverage Score (80%+). Existing instrumentation (manual prompt audits, GA4 referrer tracking, brand-mention tools) retained as the *how* to measure the metrics. Converts the section from "track this somehow" into "hit these numbers monthly."
+
+### Why
+A May 20, 2026 audit of two recent GEO pieces (higoodie's query-fan-out deep-dive and ElBermawy's response to Google's May 2026 mythbusting guidance) identified four narrow gaps in pubcraft v0.6.1. The Bermawy piece is mostly positioning that pubcraft already covers; only the scoping point (Google's guidance is Google-specific) was new and got one paragraph. The higoodie piece contributes three substantive additions: the named sub-query taxonomy (operationally useful for H2 planning), the 27%/66% consistency stat (strongest empirical case for the existing "don't chase variants" rule), and the five quantified citation metrics with target ranges (converts the measurement section from qualitative to actionable). No SKILL.md changes; mechanism unchanged, precision improved.
+
 ## [0.6.1] — 2026-05-17
 
 ### Fixed
