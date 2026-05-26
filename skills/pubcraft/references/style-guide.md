@@ -39,6 +39,20 @@ These words are statistical fingerprints of LLM output. Hard-avoid:
 
 **Bullet lists where every item is the same length and starts with the same part of speech.** Vary it or use prose.
 
+## Additional 2026 fingerprints
+
+Five patterns the prior style guide did not name, drawn from Wikipedia's "Signs of AI writing" catalog (WikiProject AI Cleanup, August 2025) and 2026 detector research. Each has stronger empirical support than the soft-aesthetic AI tells (title case, emoji decoration, hyphenated-pair overuse) which are skipped here.
+
+**Copula avoidance.** "Gallery 825 serves as LAAA's exhibition space." "The platform stands as a foundation for innovation." LLMs substitute *serves as / stands as / functions as / represents / marks* where humans use plain *is* or *are*. Default to the copula. The longer construction is almost always padding without information gain.
+
+**Vague attribution.** "Industry observers have noted...", "Experts believe...", "Critics argue...", "Several sources report...". If a source matters, name it (publication, person, date, link). If it doesn't, cut the attribution entirely. Anonymous-authority phrasing is one of the strongest "AI ghostwriter" tells in Wikipedia's catalog and triggers immediate reader skepticism in 2026.
+
+**Chatbot conversational artifacts.** "Certainly!", "Great question!", "I hope this helps!", "Let me know if you'd like me to expand on any section.", "Here is a comprehensive overview of...". These survive copy-paste from chat into published drafts. Hard-delete on sight. There is no scenario where they belong in a published article, newsletter, or social post.
+
+**Knowledge-cutoff hedging.** "As of my last training update...", "While specific details are limited based on available information...", "Based on what's publicly available...". These are model artifacts disguised as journalistic caution. Either find the fact or omit the sentence; never publish the hedge.
+
+**Persuasive-authority tropes.** "At its core,", "In reality,", "The real question is...", "What really matters is...", "Fundamentally,", "The heart of the matter is...". LLMs use these to manufacture depth before saying something ordinary. The rule: if the sentence that follows merely restates the previous point with extra ceremony, the trope is doing the work. Cut the trope and the sentence behind it usually goes too.
+
 ## Pro-human signals to deliberately include
 
 - **Sentence-length variance.** Mix 4-word sentences with 30-word sentences. Burstiness is what humans have and AI doesn't by default.
@@ -52,13 +66,14 @@ These words are statistical fingerprints of LLM output. Hard-avoid:
 
 ## Self-check before delivering
 
-Run every draft through this five-point audit:
+Run every draft through this six-point audit:
 
 1. Did I use any Tier 1 banned word? (Find/replace.)
-2. More than two em-dashes total? (Replace most.)
-3. Any "Not X, but Y" structure? (Rewrite.)
-4. At least two pieces of falsifiable detail per 500 words?
-5. Any sentence sound like podcast intro voice? (Cut it.)
+2. **Burstiness check.** Does each paragraph contain at least one sentence under 8 words *and* at least one over 25 words? If every sentence sits at 18–24 words, cadence is the AI tell regardless of vocabulary. Per 2026 GPTZero, Turnitin, and Originality.ai documentation, sentence-length variance is the fingerprint that survives longest across prompt rewrites; promoted from a "pro-human signal" to a mandatory check in v0.6.4.
+3. More than two em-dashes total per 500 words? (Replace most. Higher priority on Claude/Gemini drafts; lower priority on GPT-5.1 output.)
+4. Any "Not X, but Y" structure? (Rewrite.)
+5. At least two pieces of falsifiable detail per 500 words?
+6. Any sentence sound like podcast intro voice? (Cut it.)
 
 ---
 
@@ -76,15 +91,16 @@ What's the detection mechanism?
 - **Reader pattern recognition.** By 2026, *"delve"* and *"tapestry"* are mocked daily on X, Reddit, Bluesky, and Hacker News as proof of GPT authorship. A YMYL brand that emits these words reads as low-trust to both human reviewers and Google's quality raters (the September 2025 Quality Rater Guidelines explicitly call out "rephrased existing content with no original information" as Lowest Quality).
 - **Google's helpful content framework (December 2025 "Who, How, Why")** does not penalize AI per se but penalizes *unaccountable, unreviewed, value-free production* — and these words are the most reliable proxy.
 
-### Why em-dash overuse is the loudest tell
+### Why em-dash overuse is a model-conditional tell
 
-Em-dashes are statistically over-produced by LLMs because:
+Em-dashes are over-produced by some LLMs and not others. The pattern is real, but the rhetoric has aged. Calibrate per source model:
 
 - Training corpora (especially well-edited journalism and books) use them to vary clause structure. Models internalize "use em-dashes to sound polished."
-- Em-dashes are a low-cost connector that creates rhythm without requiring a writer to commit to a comma vs. a period vs. a semicolon — which is a real micro-decision a human writer makes.
-- The result: **LLM prose contains 3–10× the em-dash density of human prose** at the same word count.
+- **Claude (Anthropic) and Gemini still lean on them heavily.** A draft from either model frequently contains 3–10× the em-dash density of human prose at the same word count.
+- **GPT-5.1 suppresses em-dashes by default** in most contexts (OpenAI retuned post-2025 in response to the public mockery around the "ChatGPT hyphen"). So in a 2026 GPT-5.1 draft, em-dash density is a *fading* tell rather than a primary fingerprint.
+- Detector weight is modest. Turnitin's published documentation treats punctuation as a minor contributor; stripping em-dashes from an AI draft moves the score by only a few points. The cost of overuse is mostly *reader perception*, not classifier flags.
 
-In April 2026, em-dash density is the single most-cited fingerprint in informal AI-detection discourse (Hacker News, Bluesky, journalism Twitter). The visible cost of overuse is human, not algorithmic — but Originality.ai's burstiness scoring does pick it up. The fix is mechanical: replace most em-dashes with commas, periods, or semicolons. The cap is one per ~500 words because that matches the human baseline.
+Practical rule: the one-per-500-words cap stays, but treat it as a Claude/Gemini-output check first. For GPT-5.1 output, em-dash density is the wrong signal to lead with; check vocabulary distribution and burstiness instead. Sources: *Rolling Stone* "ChatGPT hyphen" coverage (2025), Duey AI em-dash detection analysis (2026), Turnitin punctuation-weighting documentation.
 
 ### Why "Not X, but Y" is the strongest structural fingerprint
 

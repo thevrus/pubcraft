@@ -5,6 +5,24 @@ All notable changes to Pubcraft will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.4] — 2026-05-26
+
+### Changed — style-guide aligned with 2026 empirical AI-detection research
+- `references/style-guide.md` § "Self-check before delivering" — promoted **burstiness** (sentence-length variance per paragraph) from "pro-human signal" to a mandatory Tier 1 audit item. Per 2026 GPTZero, Turnitin, and Originality.ai documentation, sentence-length variance is the AI fingerprint that survives longest across prompt rewrites (second only to vocabulary distribution). New rule: each paragraph must contain at least one sentence under 8 words and at least one over 25 words. Six-point audit replaces the prior five-point.
+- `references/style-guide.md` § "Why em-dash overuse is the loudest tell" renamed to "Why em-dash overuse is a model-conditional tell." GPT-5.1 now suppresses em-dashes by default in 2026 (post-public-mockery retune); Claude and Gemini still over-produce them; Turnitin weighs punctuation as a minor contributor (a few score points). The one-per-500-words cap stays, but the rhetoric is reframed: it is a Claude/Gemini-output check first, not a universal 2026 AI fingerprint. Sources: Duey AI em-dash analysis, *Rolling Stone* "ChatGPT hyphen" coverage.
+
+### Added — five empirically-validated AI fingerprints from Wikipedia: Signs of AI writing
+- `references/style-guide.md` § "Additional 2026 fingerprints" — new section with five patterns the prior style guide did not name:
+  - **Copula avoidance** (*serves as / stands as / functions as*). Default to *is/are*.
+  - **Vague attribution** (*industry observers, experts believe*). Name the source or cut the attribution.
+  - **Chatbot conversational artifacts** (*Certainly!, I hope this helps!*). Hard-delete on sight.
+  - **Knowledge-cutoff hedging** (*as of my last training update, while specific details are limited*). Find the fact or omit.
+  - **Persuasive-authority tropes** (*at its core, in reality, what really matters*). Manufactured depth; cut the trope and usually the sentence behind it.
+- `SOURCES.md` § "AI detection and style fingerprinting" — eight new citations: Max Planck 2024 word-frequency study, Quantitative Science Studies / MIT Press 2025 classifier validation, Wikipedia: Signs of AI writing (Aug 2025), Duey AI em-dash myth (2026), EyeSift / ProofreaderPro 2026 detector benchmarks, Liang et al. / Patterns 2023 non-native-bias study, MDPI / Springer Nature 2025 detector-reliability synthesis, *Rolling Stone* 2025 ChatGPT-hyphen coverage. Each tied to a specific style-guide.md claim.
+
+### Why
+A May 26, 2026 audit of pubcraft's anti-AI-slop rules against 2026 empirical research surfaced three drift points: (1) em-dash dogma overstated detector weight and ignored model-conditionality (GPT-5.1 suppresses em-dashes by default; Claude/Gemini do not); (2) burstiness was buried as a "pro-human signal" when 2026 detector documentation names it as the most durable fingerprint after vocabulary distribution; (3) the prior style guide covered roughly 40% of the patterns in Wikipedia's "Signs of AI writing" catalog and missed five with strong empirical support and active reader-side recognition. Net effect: pubcraft's style rules are now defensible against the published 2026 literature, and the new SOURCES.md citations let users push back on individual flags. No SKILL.md changes; precision improved, mechanism unchanged.
+
 ## [0.6.3] — 2026-05-20
 
 ### Added — quantified GEO routing and benchmarks (higoodie blog harvest)
