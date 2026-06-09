@@ -9,6 +9,7 @@ It does the research, cites every number, enforces a banned-words list, and expl
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://www.anthropic.com/claude-code)
 [![Version](https://img.shields.io/badge/version-0.6.4-blue)](./CHANGELOG.md)
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-000000)](https://www.skills.sh/thevrus/pubcraft/pubcraft)
 
 [![⬇ Download pubcraft.skill (one-click chat install)](https://img.shields.io/badge/⬇_Download-pubcraft.skill-0066FF?style=for-the-badge)](https://github.com/thevrus/pubcraft/releases/latest/download/pubcraft.skill)
 
@@ -145,6 +146,14 @@ Same brief. Different planet.
 ## Install
 
 Pubcraft is a standard Claude Agent Skill. It works in every surface that supports custom skills.
+
+**Fastest path (any agent, via [skills.sh](https://www.skills.sh/thevrus/pubcraft/pubcraft)):**
+
+```bash
+npx skills add thevrus/pubcraft
+```
+
+The [`skills` CLI](https://github.com/vercel-labs/skills) drops `pubcraft` into the right directory for whatever agent it detects (Claude Code, Cursor, and others). No clone, no manual copy.
 
 ### Claude Code (CLI / IDE extensions)
 
