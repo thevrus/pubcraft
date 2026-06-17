@@ -126,7 +126,7 @@ Same brief. Different planet.
 | **SEO articles** | 2024–2026 spam policies, Sept 2025 Quality Rater Guidelines, E-E-A-T, schema (Article in, HowTo out, FAQ-from-PAA, Dataset for first-party data), Core Web Vitals 2026 targets, on-page metadata (title 50–60 chars, meta 120–158 chars, H1↔title alignment), length-scaled internal linking, URL/IA placement (`/research/`, `/[hub]/`, `/blog/`), original-data report format with methodology + Limits |
 | **GEO / AEO / LLMO** | Citation-magnet patterns for ChatGPT, Perplexity, AI Overviews, Claude, Gemini; technical floor (server rendering, schema, robots.txt for AI crawlers); brand-mention strategy |
 | **LinkedIn** | 360Brew algorithm, dwell-time priority, link penalties, document carousels, named-scenario teardowns |
-| **X (Twitter)** | Open-source Grok ranking weights (reply ≈ 27× like, conversation ≈ 150× like), Premium boost economics, long-form vs. thread tradeoffs, Grok sentiment layer |
+| **X (Twitter)** | Open-source Grok ranking weights (reply ≈ 27× like, conversation ≈ 150× like), Premium boost economics, long-form vs. thread tradeoffs, Grok sentiment layer, source-evidence packets before claim-heavy posts |
 | **Reddit** | Subreddit decision tree, specificity test for titles, comment-led marketing, branded-subreddit play, ban-bait moves |
 | **Product Hunt** | Curated featuring criteria, full five-piece launch package (tagline, description, gallery, first comment, response templates) |
 | **Newsletters (Substack / Beehiiv / Ghost)** | Distribution mechanics across all three; Notes/Boosts/ActivityPub; post-MPP open-rate honesty; Ghost 6.0's social web layer; when each platform wins |
