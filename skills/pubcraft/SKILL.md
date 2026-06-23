@@ -193,6 +193,8 @@ Decide the output type and load the matching reference file from `references/`. 
 |---|---|
 | Article / blog post / SEO content | `references/seo-article.md` |
 | AI-search citation strategy (GEO/AEO/LLMO) | `references/geo.md` |
+| Score a draft's AI-citability (0–100 paragraph-by-paragraph audit) | `references/citability-scoring.md` |
+| Head-to-head competitor comparison ("how do I outrank X", "why do they get cited") | `references/competitor-compare.md` |
 | Regulated vertical (financial, medical, legal, etc.) **or AI-disclosure compliance (EU AI Act / SB 942 / platform C2PA / JUMBF cross-post)** | `references/compliance.md` |
 | LinkedIn post or carousel | `references/linkedin.md` |
 | X (Twitter) post, long-form, or thread | `references/x-twitter.md` |

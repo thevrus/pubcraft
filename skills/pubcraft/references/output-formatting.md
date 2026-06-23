@@ -19,6 +19,16 @@ The output is the deliverable. Format accordingly.
 | **Inline code** | Technical terms, file paths, schema types (`Article`, `Dataset`), CSS/JS values | Emphasis (use `*italic*` / `**bold**`) |
 | **H2/H3 headings** | Section structure in any deliverable >300 words | Inline labels |
 
+### Emphasis and list discipline (formatting-level AI tells)
+
+These are AI fingerprints that live in the *formatting*, not the prose — apply them to drafted deliverables and flag them in audits (`style-guide.md` covers the prose-level tells).
+
+- **Don't bold mechanically.** Bolding every acronym, term, or list label is a chatbot tell. *"It blends **OKRs**, **KPIs**, and the **Business Model Canvas**"* → plain text. Reserve bold for genuine emphasis, a few times per page.
+- **Avoid bold-header-colon vertical lists.** `- **User Experience:** the user experience has been improved` repeats the label and reads as generated. Use prose or plain bullets: collapse the three items into one sentence, or bullet the facts without the bolded stub.
+- **No emoji decoration on headings or bullets** (🚀 **Launch:**…) in articles, newsletters, or audit reports. Platform-native social posts follow their own reference file.
+- **Sentence-case headings**, not Title Case — Title Case in H2/H3 is a documented LLM tell.
+- **Straight quotes**, not curly, in code/technical contexts and anywhere consistency matters.
+
 ---
 
 ## The standard report opener (every audit, review, brief)
@@ -39,6 +49,29 @@ Open every deliverable with the same three-block pattern:
 ```
 
 This pattern works for: article reviews, content briefs, GEO audits, social-post critiques, schema audits, and platform routing decisions.
+
+---
+
+## The evidence rubric — every audit finding carries six fields
+
+A finding without a named mechanism is not a finding; it's an opinion. Every flagged item in any audit, review, or competitor-compare must fill all six fields, or it doesn't ship. This is what makes a pubcraft report defensible rather than "trust me."
+
+| Field | What it is |
+|---|---|
+| **Finding** | Plain-English description of the issue, written so a non-SEO reader can act on it |
+| **Evidence** | Quoted text from the page, a measurement ("title is 73 chars"), or a query result — never "it feels off" |
+| **Impact** | Names the affected engine, ranking factor, AI rater, or compliance gate, with a directional claim ("Perplexity won't cite this") |
+| **Fix** | Specific, actionable, one or two sentences; include the owner role (content / SME / eng / growth) |
+| **Severity** | Critical / Warning / Pass / Info |
+| **Confidence** | Confirmed / Likely / Hypothesis |
+
+**Severity ladder.** *Critical* = publish-blocker (missing YMYL disclaimer, fabricated quote, broken H1) or competition-blocker (decisively losing a head-to-head on a primary query). *Warning* = degrades performance but ships (title 60–65 chars, a key block scoring < 50 citability, missing Person schema). *Pass* = meets threshold; call out only passes the reader wants confirmed. *Info* = observed, no action now. When a Critical block mixes publish-blockers and competition-blockers, label them side by side — they have different timelines.
+
+**Confidence ladder.** *Confirmed* = measured directly (counted the chars, parsed the JSON-LD, curled the URL). *Likely* = strong inference from a documented mechanism ("Perplexity won't cite this — no freshness signal, no sourced stat"). *Hypothesis* = worth testing, not proven ("a Wikidata QID may lift entity binding"). Hypotheses still ship — they signal research directions — but never sell them as confirmed gains.
+
+**Mechanism citations are required.** Acceptable Impact framings name the source: "trips Originality.ai perplexity scoring," "September 2025 Quality Rater Guidelines § YMYL trust," "Princeton GEO study (KDD 2024) — sentence #20 has ~20% of sentence #1's citation weight," "Perplexity's documented freshness bias." Banned: "best practices recommend," "SEO experts say," "industry standard," "this is bad." Generic-best-practice framing is the strongest signal a finding hasn't been validated.
+
+**Group findings by Severity, not by category** — all Criticals together, then Warnings (sorted by effort × impact), then Passes worth confirming, then Info. Within each block, lead Confirmed > Likely > Hypothesis. **If you can't fill all six fields without inventing, drop the finding.** A tight 12-finding report with high signal beats a 40-finding report half-full of placeholder noise.
 
 ---
 

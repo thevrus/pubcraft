@@ -8,7 +8,7 @@ It does the research, cites every number, enforces a banned-words list, and expl
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://www.anthropic.com/claude-code)
-[![Version](https://img.shields.io/badge/version-0.6.4-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.7.0-blue)](./CHANGELOG.md)
 [![skills.sh](https://img.shields.io/badge/skills.sh-listed-000000)](https://www.skills.sh/thevrus/pubcraft/pubcraft)
 
 [![⬇ Download pubcraft.skill (one-click chat install)](https://img.shields.io/badge/⬇_Download-pubcraft.skill-0066FF?style=for-the-badge)](https://github.com/thevrus/pubcraft/releases/latest/download/pubcraft.skill)
@@ -237,11 +237,13 @@ Optimize this article for AI search — I want to be cited in Perplexity and AI 
 skills/pubcraft/
 ├── SKILL.md                    # universal context (~245 lines, always loaded)
 ├── SOURCES.md                  # bibliography for every claim — used to cite mechanisms
-├── references/                 # 21 platform/topic files, loaded on demand
+├── references/                 # 23 platform/topic files, loaded on demand
 │   ├── style-guide.md          # anti-AI-slop rules + "Why these rules exist" — load-always
-│   ├── output-formatting.md    # Markdown templates, ASCII charts, Mermaid — load-always
+│   ├── output-formatting.md    # Markdown templates, evidence rubric, ASCII charts — load-always
 │   ├── seo-article.md          # article structure + production checklist
 │   ├── geo.md                  # AI-search citation strategy
+│   ├── citability-scoring.md   # 0–100 paragraph-level citability audit rubric
+│   ├── competitor-compare.md   # head-to-head "how do I outrank X" methodology
 │   ├── compliance.md           # regulated-vertical handling
 │   ├── youtube-long-form.md    # full upload package (script, thumbnail, title, description)
 │   ├── podcast.md              # solo + interview, show notes, monetization
@@ -289,4 +291,4 @@ MIT. See [LICENSE](./LICENSE).
 
 ---
 
-**Version:** 0.6.3 · **Last research date:** May 2026 · **Author:** thevrus
+**Version:** 0.7.0 · **Last research date:** May 2026 · **Author:** thevrus

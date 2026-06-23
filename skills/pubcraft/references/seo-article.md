@@ -13,6 +13,23 @@ If the user is asking for a thin comparison/affiliate-style page, push back: rec
 
 Google's May 2026 AI-Features guidance reframes this in plain language: write **"non-commodity content that's helpful, reliable, and people-first."** See the commodity-vs-first-hand contrast table in `references/geo.md` § "What gets cited." If a brief admits only the commodity treatment, surface the gap before drafting and offer the user a path to a real angle: a worked scenario, a proprietary number, a named expert.
 
+## Pre-drafting gate: information gain and cannibalization
+
+Two checks before you write a word. Both are cheap and both prevent a structurally doomed article.
+
+**The information-gain gate.** Google's helpful-content systems reward pages that add something the top 10 don't (Google's Information Gain patent frames it as *complementary, not duplicative*). Run three questions; if the answer to all three is no, the brief needs a real angle before drafting, not after:
+
+1. **Uniqueness test.** Does a meaningful share of this article come from sources a competitor can't replicate — original data, a worked first-person scenario, a named-expert quote, primary research not already cited in the top 10? Aim for a clear "yes," not a token stat.
+2. **Destination test.** Would a searcher landing here find their full answer *here*, or is this a thin gateway that makes them click again?
+3. **Bookmark test.** Would a practitioner actually save or forward this to a colleague? If not, it's commodity content (`geo.md` § "What gets cited").
+
+**The cannibalization check.** Before drafting, run the target query in web_search and look for *your own* existing pages in the top results. If one of your published pages already ranks for this intent, two same-intent pages split link equity and AI-citation weight between them. Three resolutions:
+- **Consolidate** — expand the existing page instead of publishing a second one (usually correct).
+- **Scope** — make the new piece a genuinely distinct sibling (a use-case or sub-segment variant), not a near-duplicate.
+- **Cross-link** — if both must exist, link them to each other so they don't fragment.
+
+A quick proxy: two queries that share 7+ of the same top-10 URLs are the same intent and should be one page.
+
 ## Length by intent
 
 These are working ranges, not minimums. Padding to length is itself a scaled-content-abuse signal.
@@ -27,6 +44,16 @@ These are working ranges, not minimums. Padding to length is itself a scaled-con
 ## Original-data articles
 
 When the user has access to first-party data — internal analytics, support-ticket analysis, a proprietary survey, A/B test results, anonymized customer-database aggregations, internal benchmarks — default to this format unless they decline. It's the highest-trust E-E-A-T signal a site can produce, and AI assistants disproportionately cite it.
+
+**The data-moat ladder — what counts as defensible.** Not all "data" is a moat. When scoping the differentiator, rank the available sources by how hard a competitor can copy them:
+
+1. **Proprietary** — your own analytics, surveys, internal research. Strongest; a competitor can't replicate it.
+2. **Product-derived** — workflow data, usage patterns, anonymized support tickets you handle. Strong, needs aggregation/anonymization.
+3. **User-generated** — verified reader testimonials, community submissions, crowdsourced inputs. Good when sourced and attributed.
+4. **Licensed-exclusive** — data your org has exclusive rights to cite. Moderate; the exclusivity is the value.
+5. **Public datasets** — government/open data. Use for baseline and context, never as your *only* differentiator — every competitor has the same access.
+
+If the only available source is tier 5, the article is exposed; push for a tier 1–3 element (even a single worked scenario with real numbers) before committing to an original-data framing.
 
 **The five required elements:**
 
@@ -119,6 +146,11 @@ Google's May 2026 guidance is explicit: **"Structured data isn't required for ge
 - Build topic clusters: pillar page linking down to spokes, each linking back up.
 - Link to author bio and disclosures from every article.
 
+*Which links to pick (not just how many).* The quantity rule above is the floor; these three add the judgment:
+- **Decide the page's role first.** A **pillar** (comprehensive 3,000–5,000-word hub) links down to 5–8 spoke articles; each spoke links back up to the pillar and across to 1–2 sibling spokes. A **spoke** (focused 1,200–1,800-word subtopic) links up to its pillar once and sideways to a sibling or two. Getting the role wrong inverts the link flow.
+- **The three-point relevance test** — a candidate internal link must pass all three or it gets dropped, even if topically related: (1) the target addresses a *specific subtopic named in this passage*, not just the same broad category; (2) the anchor text already reads naturally in the prose, no rewrite to force it; (3) a reader *at this point* would genuinely want to go deeper there.
+- **Don't link to orphans.** If a link target has no other inbound internal links, either add one elsewhere or drop the link — pointing authority into a dead-end page wastes the signal.
+
 **Charts and tables:**
 - Pair every SVG/Canvas chart with a parallel HTML table carrying the same numbers. AI assistants extract HTML tables far more reliably than they parse SVG. Either visible or visually hidden but crawlable (`<table aria-label="..." class="visually-hidden">`).
 - Bar widths must represent the underlying value, not normalize to the top value in the set. A bar showing 66% should occupy 66% of the track, not 99% because it happens to be the largest value charted. If a chart is intentionally indexed (top = 100), label it that way.
@@ -140,6 +172,16 @@ Google's May 2026 guidance is explicit: **"Structured data isn't required for ge
 - CLS: < 0.1
 
 INP is the metric most sites currently fail; it requires JavaScript discipline. Lazy-load third-party scripts; defer non-critical work.
+
+## Freshness and refresh cadence
+
+`dateModified` freshness is a real citation lever — Perplexity weights it heavily (`geo.md` § "Per-model factor weights"), and AI engines down-weight stale time-sensitive pages. Operationalize it with a cadence rather than a one-off "update annually":
+
+- **YMYL / time-sensitive verticals** (health, finance, employment, regulations, anything with rates or rules): review quarterly. Re-stamp `dateModified` when you've *verified the data is still current*, even if no text changed — verification is a substantive review.
+- **Evergreen content** (durable how-tos, methodologies, definitional guides): review annually; refresh dated statistics and dead links; re-stamp when changes are real.
+- **Operational habit:** keep a simple list (URL, published date, next-review date) and audit it on the cadence. This is high-leverage GEO maintenance, not busywork.
+
+Hard rule, repeated from the checklist: **never bump `datePublished` to fake freshness.** Google's May 2026 helpful-content guidance names this as a quality red flag. Refreshes use `dateModified` only.
 
 ## Localized versions (hreflang)
 
@@ -207,6 +249,11 @@ Before delivering any article, every item must be checked.
 - [ ] Em-dash count below one per ~500 words.
 - [ ] No "Not X, but Y" constructions.
 - [ ] Sentence-length variance visible at a glance.
+- [ ] No promotional/brochure language ("nestled," "vibrant," "boasts a," "renowned").
+- [ ] No formulaic "Challenges and Future Prospects" section padded with generic claims.
+- [ ] No signposting ("Let's dive in," "Here's what you need to know").
+- [ ] No fragmented headers (a heading followed by a throwaway restatement line before real content).
+- [ ] No generic upbeat conclusion ("the future looks bright"); end on a fact or stop.
 
 **On-page metadata phase**
 - [ ] Title tag 50–60 chars, primary keyword in first 30 chars, includes a differentiator.

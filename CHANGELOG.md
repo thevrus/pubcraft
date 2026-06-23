@@ -5,6 +5,28 @@ All notable changes to Pubcraft will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] — 2026-06-23
+
+### Added — auditing instruments (borrowed and generalized from the seo-geo-auditor skill)
+- **`references/citability-scoring.md`** (new) — a paragraph-level 0–100 citability rubric. Five weighted dimensions (Answer Quality 25 / Self-Containment 20 / Readability 20 / Statistical Density 20 / Uniqueness 15), first-party-data and named-expert bonuses (+10 / +5, capped +15), citation thresholds (>70 ready / 50–70 borderline / <50 unlikely), PAWC position-decay (sentence #1 ≈5× sentence #20 extraction probability, Princeton GEO study KDD 2024), and worked examples. Turns pubcraft's "write extractable blocks" advice into a scorable instrument. Generalized off the source skill's vet/EMR vertical to industry-agnostic first-party-data framing.
+- **`references/competitor-compare.md`** (new) — head-to-head methodology for "how do I outrank X." Per-section and per-engine head-to-head tables, where-you-win / where-you-lose analysis, a 3–7-move win-conditions block (each naming the engines it flips + effort + owner), and a defend-the-wins reminder. New capability: pubcraft could not previously produce a structured competitor comparison.
+- `SKILL.md` § "Routing" — two new rows for the references above.
+- `references/output-formatting.md` § "The evidence rubric" (new) — every audit finding must carry six fields (Finding / Evidence / Impact / Fix / Severity / Confidence), with Critical/Warning/Pass/Info severity and Confirmed/Likely/Hypothesis confidence ladders, mandatory mechanism citations, and a "drop the finding if you can't fill all six" rule. Makes audit output defensible instead of opinion.
+
+### Added — eight further AI-writing fingerprints (Wikipedia "Signs of AI writing", via the humanizer skill)
+- `references/style-guide.md` § "More fingerprints" (new) — patterns the v0.6.4 batch didn't name: promotional/brochure language (*nestled, vibrant, boasts a*), superficial "-ing" analyses (*symbolizing… reflecting…*), false ranges (*from X to Y, from A to B*), negative parallelism + tailing negations (*no guessing*), stacked hedging (*could potentially possibly*), signposting (*Let's dive in*), audience-spanning frames (*Whether you're X or Y*), and mid-paragraph bolded summaries. Plus an expanded filler library (*in order to, a myriad of, pave the way for, shed light on*).
+- `references/output-formatting.md` § "Emphasis and list discipline" (new) — formatting-level tells: mechanical boldface, bold-header-colon vertical lists, emoji-decorated headings, Title Case headings, curly quotes.
+- `references/seo-article.md` production checklist — five new drafting-phase checks for the structural tells above.
+
+### Added — sharper SEO/GEO levers (programmatic-seo-expert, pillar-cluster-internal-linking)
+- `references/seo-article.md` § "Pre-drafting gate" (new) — the information-gain three-test gate (uniqueness / destination / bookmark) and a keyword-cannibalization check (consolidate / scope / cross-link; 7+ shared top-10 URLs = same intent).
+- `references/seo-article.md` § "Original-data articles" — the data-moat ladder (proprietary → product-derived → user-generated → licensed → public) for judging what counts as a defensible differentiator.
+- `references/seo-article.md` § "Internal linking" — pillar-vs-spoke role selection, the three-point relevance test, and an orphan-link rule (which links to pick, not just how many).
+- `references/seo-article.md` § "Freshness and refresh cadence" (new) — quarterly (YMYL) / annual (evergreen) review cadence with the `dateModified`-not-`datePublished` rule operationalized.
+- `references/geo.md` § "What gets cited" — statistic framing generalized to a three-tier ladder (naked → sourced+dated → sourced+baseline+named) for any statistic, not just first-party data.
+- `references/geo.md` § "Content patterns" — the passage self-containment "isolation test," explicitly framed to *not* contradict Google's "no chunking required" stance, plus pointers to the two new audit references.
+- `SOURCES.md` — Princeton GEO study row extended with the PAWC position-decay finding; Wikipedia row extended with the v0.7.0 fingerprint additions.
+
 ## [0.6.4] — 2026-05-26
 
 ### Changed — style-guide aligned with 2026 empirical AI-detection research

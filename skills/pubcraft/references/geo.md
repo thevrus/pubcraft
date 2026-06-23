@@ -126,7 +126,10 @@ The left column is what every SEO-driven site already publishes. The right colum
 Multiple studies through 2025–2026 (Princeton GEO study, BrightEdge GEO benchmark, Ahrefs LLM-citation analysis) converge on:
 
 - **Quotation magnets.** Direct quotes from named sources get extracted and cited disproportionately. "According to [Name], [credential], 'specific quoted claim.'" — this exact structure is what LLMs grab.
-- **Statistics with context.** A statistic with the source name, date, and a one-sentence explanation gets cited 3–4× more often than the same statistic naked. "**38% of B2B buyers** now use AI search before talking to sales (Forrester, Q4 2025) — up from 12% in 2024."
+- **Statistics with context.** A statistic with the source name, date, and a one-sentence explanation gets cited 3–4× more often than the same statistic naked. The lift comes from baseline framing, and it applies to *any* statistic, not just first-party data. Three tiers:
+  - Naked (weak): "38% of B2B buyers use AI search."
+  - Sourced + dated (good): "38% of B2B buyers now use AI search before talking to sales (Forrester, Q4 2025)."
+  - Sourced + baseline + named (cite magnet): "38% of B2B buyers now use AI search before talking to sales (Forrester, Q4 2025) — up from 12% in 2024." LLMs quote the whole baseline construction verbatim.
 - **Definitions and explanations.** A clean 1–2 sentence definition placed near the top, before the H2 expansion, gets pulled into AI answers verbatim.
 - **Comparison tables.** Side-by-side comparisons get reformatted and cited as authoritative summaries. The *table format itself* is a citation-magnet.
 - **Step-by-step processes** with numbered ordered lists.
@@ -163,6 +166,9 @@ When drafting an article that should attract citations:
 4. **Add a comparison table** when the topic admits one. Tables get reformatted by every major LLM.
 5. **End each H2 section with a one-sentence summary** that could stand alone as a citation.
 6. **Maintain a "Last updated" + "Last reviewed" stamp** at the top, updated honestly.
+7. **Write self-contained passages (the isolation test).** This is *not* "chunk the page into tiny pieces" — Google is explicit that no chunking is required and there's no ideal length (§ "What Google explicitly says you DO NOT need"). It's about extractability: a model lifts one passage and quotes it with no surrounding context, so any passage with a backreference becomes unquotable. Test: could a stranger drop a randomly chosen H2/H3 paragraph onto X and have it make sense? Forbidden inside an answer paragraph: "as mentioned above," "see the table below," "this means," pronouns with no named antecedent. Mandatory: the first sentence restates its own subject ("Atopic dermatitis is…"), not "It is…". Write naturally at the page level; make each *answer* paragraph stand on its own.
+
+**To score a draft for extractability block by block — or to compare it head-to-head against a competitor's page — load `references/citability-scoring.md` (the 0–100 paragraph rubric) and `references/competitor-compare.md`.**
 
 ## Brand-mention optimization (the 2026 frontier)
 

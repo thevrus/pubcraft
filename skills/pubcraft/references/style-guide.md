@@ -53,6 +53,28 @@ Five patterns the prior style guide did not name, drawn from Wikipedia's "Signs 
 
 **Persuasive-authority tropes.** "At its core,", "In reality,", "The real question is...", "What really matters is...", "Fundamentally,", "The heart of the matter is...". LLMs use these to manufacture depth before saying something ordinary. The rule: if the sentence that follows merely restates the previous point with extra ceremony, the trope is doing the work. Cut the trope and the sentence behind it usually goes too.
 
+## More fingerprints (Wikipedia "Signs of AI writing" catalog)
+
+Eight further patterns from the same WikiProject AI Cleanup source, each with stronger empirical support than soft-aesthetic tells. They appear constantly in default LLM prose and almost never in edited human writing.
+
+**Promotional / brochure language.** "nestled," "in the heart of," "boasts a," "vibrant," "breathtaking," "must-visit," "renowned," "stunning," "rich (figurative)," "profound," "groundbreaking." LLMs cannot hold a neutral tone — they drift into travel-brochure voice, especially on places, brands, and "heritage" topics. *"Nestled in the heart of the city, the vibrant district boasts a rich cultural heritage"* → *"The district sits downtown and holds the city's oldest market."* Name the falsifiable fact; delete the adjective.
+
+**Superficial "-ing" analyses.** A present-participle phrase tacked onto a sentence to fake depth: "...symbolizing the community's connection to the land," "...highlighting its importance," "...reflecting broader trends," "...ensuring success." (Distinct from the *comma-linked -ing modifier* tic above — this one is specifically the significance-inflating tail.) The clause adds no information. *"The palette uses blue and gold, symbolizing the region's natural beauty and reflecting a deep connection to place"* → *"The palette uses blue and gold. The architect chose them to reference local bluebonnets."*
+
+**False ranges.** "from X to Y, from A to B" where the endpoints aren't on a real scale. *"Our journey took us from the Big Bang to the cosmic web, from the birth of stars to the dance of dark matter"* → *"The book covers the Big Bang, star formation, and dark matter."* If it's a list, write a list.
+
+**Negative parallelism and tailing negations.** Beyond the hard-banned "Not just X, it's Y": also "Not only X, but also Y" overused, and clipped negation fragments glued to a sentence end — "no guessing," "no wasted motion," "no configuration required." *"The options come from the selected item, no guessing"* → *"The options come from the selected item, so you don't have to guess."* Write the real clause.
+
+**Stacked hedging.** Two or more hedges in one clause: "could potentially possibly be argued," "may perhaps in some cases." One hedge is honest; a stack signals a model covering for uncertainty. *"It could potentially be argued that this might have some effect"* → *"This may affect outcomes"* (or state what you actually found).
+
+**Signposting / announcements.** "Let's dive in," "Let's explore," "Let's break this down," "Here's what you need to know," "Now let's look at," "Without further ado." The model narrates what it's about to do instead of doing it — a tutorial-script tic. (Related to but distinct from podcast-intro voice below, which is the *hook* version: "Picture this," "Imagine a world where.") Cut the meta-line and lead with the content.
+
+**"Whether you're X or Y" audience-spanning.** "Whether you're a first-time founder or a seasoned operator…" — an LLM-favored frame that addresses everyone and commits to no one. Address the specific reader: *"If your first hire is a salesperson…"*
+
+**Mid-paragraph bolded summaries.** "**Key insight:** the data carries the weight." LLMs bold a label mid-paragraph to manufacture emphasis humans rarely use this way. Trust the sentence; delete the label. (Formatting-level emphasis abuse — bold-header-colon lists, mechanical boldface — is covered in `output-formatting.md`.)
+
+**Expanded filler library.** Cut on sight, in addition to the Tier 2 filler already listed: "in order to" (→ "to"), "due to the fact that" (→ "because"), "at this point in time" (→ "now"), "in the event that" (→ "if"), "has the ability to" (→ "can"), "a myriad of" / "a plethora of" (→ "many"), "pave the way for" (→ "enable"), "shed light on" (→ "explain"), "with respect to" / "in terms of" (→ "for" / "about"), "prior to" / "subsequent to" (→ "before" / "after").
+
 ## Pro-human signals to deliberately include
 
 - **Sentence-length variance.** Mix 4-word sentences with 30-word sentences. Burstiness is what humans have and AI doesn't by default.
