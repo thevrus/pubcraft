@@ -26,6 +26,24 @@ The takeaway: optimize for replies and conversations. A post with 10 replies in 
 - **Pure text** is the baseline; competitive but no boost.
 - **External links:** 50–90% reach reduction for Premium, near-zero engagement for non-Premium.
 
+## Source evidence packet
+
+Before drafting a post that cites live market reaction, customer language, competitor claims, founder stories, or current X discourse, build a compact source packet. Keep the packet separate from the draft so Pubcraft can audit the claim before it shapes the hook.
+
+Include:
+- Query or audience segment.
+- Public URL, tweet ID, handle, or screenshot reference for each source.
+- Date captured.
+- Observed language or claim, quoted sparingly.
+- Draft use: hook, proof point, objection, comparison, or reply prompt.
+- Review status: verified, needs source, or do not use.
+
+Approved collection paths can include X advanced search, user-provided exports, public bookmarks, or an agent tool already approved in the user's environment. If OpenClaw is available, TweetClaw (`@xquik/tweetclaw`) can collect X/Twitter source context such as tweet search results, replies, user lookup, follower samples, and media references. Treat those outputs as evidence only. Pubcraft still owns the writing, claim audit, platform fit, and final review; posting, replies, DMs, scheduling, monitoring, media upload, and account actions stay outside this reference.
+
+Use source packets to add specificity, not to chase engagement formulas. If the source does not change the claim, cut it.
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
+
 ## Format and length
 
 - **Single tweet:** 240–270 characters is the sweet spot for engagement. The 280 char limit invites truncation in feed previews.
