@@ -124,11 +124,13 @@ Google's May 2026 guidance is explicit: **"Structured data isn't required for ge
 - **Use Organization schema sitewide** with logo, sameAs, address, contactPoint.
 - **Use Person schema on author bio pages** with credentials, sameAs, jobTitle, knowsAbout.
 - **Use Dataset schema whenever the article reports on first-party data.** Citation magnet — see `references/output-formatting.md` for fields and rationale.
-- **FAQPage schema:** Still valid but Google has restricted FAQ rich result *visibility* primarily to government and well-known health sites since August 2023. Add FAQ schema only if you have genuine on-page FAQs. When you do, build the question set from People-Also-Ask on the target query (6–8 questions), not invented prompts. PAA-mined FAQs are AI-Overview citation magnets even when they don't earn a SERP rich result. Each answer 50–150 words, fact-grounded in the article's own data or sources.
+- **FAQPage schema: no longer a visibility lever.** Google added a deprecation notice to the FAQPage docs on May 7, 2026; FAQ rich results no longer appear in Search, and June 2026 removed the FAQ search appearance, the Search Console FAQ report, and Rich Results Test support for it (Search Engine Journal, May 2026, https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/; August 2026 also dropped FAQ data from the Search Console API). FAQPage is still valid schema.org markup and harmless to ship, and non-Google retrieval systems may still parse it, but never present it as a ranking or SERP-visibility lever. What still earns citations is FAQ **content**: question-format H2/H3s that answer People-Also-Ask and query-fan-out sub-questions, which aids passage extraction regardless of whether schema is attached. Build the question set from PAA on the target query (6–8 questions), not invented prompts. Each answer 50–150 words, fact-grounded in the article's own data or sources.
 - **HowTo schema: effectively deprecated.** Google removed HowTo rich results September 13, 2023. Do not add HowTo JSON-LD. Use Article schema and ordered HTML lists instead.
 - **Avoid:** Course Info, Estimated Salary, Claim Review, Vehicle Listings (deprecated through Google's June 12, 2025 simplification).
 
-**Schema stacking is fine.** An original-data article may ship with `Article` + `Dataset` + `FAQPage` + `Organization` (plus any vertical-specific type that genuinely applies) in the same document. Each describes a different facet; AI assistants extract from all of them. For vertical-specific types check `schema.org/docs/full.html`. Common picks: `MedicalWebPage` for clinical/health content, `FinancialProduct` for loans/cards/insurance, `RealEstateListing` for property, `Recipe`, `Course`, `Event`, `Product`. Stack alongside `Article`, never replacing it.
+**Rich-result schema Google still supports in 2026:** Article/NewsArticle, Product + merchant listing, Review/AggregateRating, BreadcrumbList, VideoObject, Organization, LocalBusiness. FAQPage and HowTo are the two casualties — keep both out of the "this earns a rich result" list.
+
+**Schema stacking is fine.** An original-data article may ship with `Article` + `Dataset` + `Organization` (plus any vertical-specific type that genuinely applies) in the same document. Each describes a different facet; AI assistants extract from all of them. For vertical-specific types check `schema.org/docs/full.html`. Common picks: `MedicalWebPage` for clinical/health content, `FinancialProduct` for loans/cards/insurance, `RealEstateListing` for property, `Recipe`, `Course`, `Event`, `Product`. Stack alongside `Article`, never replacing it.
 
 ## Images, links, performance
 
@@ -180,6 +182,7 @@ INP is the metric most sites currently fail; it requires JavaScript discipline. 
 - **YMYL / time-sensitive verticals** (health, finance, employment, regulations, anything with rates or rules): review quarterly. Re-stamp `dateModified` when you've *verified the data is still current*, even if no text changed — verification is a substantive review.
 - **Evergreen content** (durable how-tos, methodologies, definitional guides): review annually; refresh dated statistics and dead links; re-stamp when changes are real.
 - **Operational habit:** keep a simple list (URL, published date, next-review date) and audit it on the cadence. This is high-leverage GEO maintenance, not busywork.
+- **Updated evergreen pages get cited heavily.** A 2026 analysis found roughly 34% of ChatGPT-cited pages were first published two-plus years earlier but kept current — a well-maintained old page competes with new content (directional, single-source; treat as a reason to refresh rather than a hard target).
 
 Hard rule, repeated from the checklist: **never bump `datePublished` to fake freshness.** Google's May 2026 helpful-content guidance names this as a quality red flag. Refreshes use `dateModified` only.
 
@@ -290,7 +293,7 @@ Before delivering any article, every item must be checked.
 - [ ] Image guidance: WebP/AVIF, width/height set, descriptive alt text, lazy-load.
 - [ ] Internal links: 3–6 contextual, descriptive anchors.
 - [ ] External links: open in new tab, `rel="noopener"`.
-- [ ] No HowTo schema. FAQ schema only if real on-page FAQs exist.
+- [ ] No HowTo schema. FAQPage schema optional (no rich result since May 2026); FAQ content as headings still required where PAA warrants.
 - [ ] "Last updated" / "Last reviewed" dates set. **Do not bump `datePublished` without a substantive content update**; bumping the original publication date is named as a quality red flag in Google's May 2026 helpful-content guidance. Use `dateModified` for refreshes.
 - [ ] Server-rendered HTML (content visible without JavaScript execution).
 - [ ] Semantic HTML elements (`<article>`, `<main>`, `<nav>`, real `<button>`/`<label>`).

@@ -7,7 +7,7 @@ description: 'Use for public-facing content — articles, blog posts, SEO conten
 
 Operating instructions for producing researched, publishable web content (articles, blog posts, social posts, video scripts) that ranks in Google, gets cited by AI assistants, satisfies E-E-A-T, reads as authentically human, and complies with platform and regulatory constraints.
 
-**Last research date:** May 2026.
+**Last research date:** September 2026.
 
 ## When to use this skill
 
@@ -46,7 +46,7 @@ Detailed, format-specific guidance lives in `references/` and is loaded **only w
 
 Google's content quality framework rests on three pillars: the **March 2024 core update + spam policies**, the **September 11, 2025 Search Quality Rater Guidelines** (182 pages, the latest publicly available), and the **March 2026 spam update**. The March 2026 update introduced no new categories but sharpened SpamBrain enforcement of existing ones. Sites publishing AI content at scale without human review lost visibility on programmatic pages; sites with original, expert-driven content were largely unaffected.
 
-Google's **May 2026 "AI Features and Your Website" guidance** (Search Central) ratifies on the record the position pubcraft has held since v0.1: no `llms.txt`, no AI-specific schema, no chunking, no content-multiplication for query variants. AI citations and organic rank reward the same mechanics. Detailed mechanism and the commodity-vs-first-hand framing in `references/geo.md`.
+Google's **"Optimizing your website for generative AI features on Google Search" guidance** (Search Central, published May 15 2026, updated July 10 2026) ratifies on the record the position pubcraft has held since v0.1: no `llms.txt`, no AI-specific schema, no chunking, no content-multiplication for query variants. AI citations and organic rank reward the same mechanics. Detailed mechanism and the commodity-vs-first-hand framing in `references/geo.md`.
 
 Three named spam categories matter:
 
@@ -69,7 +69,7 @@ Important nuance Google has stated explicitly in the May 2026 SEO Starter Guide:
 
 ### 1.3 The AI search layer (new since 2024)
 
-By May 2026, AI-assisted search is roughly 30–35% of all search activity. Ranking organically and being cited by AI assistants are *related but distinct* objectives. Google's AI Overviews use **retrieval-augmented generation** ("grounding") over the same core ranking systems, plus **query fan-out**: the AI generates several related sub-queries in parallel and pulls citations from all of them. Each H2 should stand alone as the answer to a distinct sub-question, not just subdivide the headline keyword. For content that should be both findable in Google *and* cited by ChatGPT, Perplexity, and AI Overviews, load `references/geo.md`.
+By May 2026, AI-assisted search is roughly 30–35% of all search activity. Ranking organically and being cited by AI assistants are *related but distinct* objectives. Google's AI Overviews use **retrieval-augmented generation** ("grounding") over the same core ranking systems, plus **query fan-out**: the AI generates several related sub-queries in parallel and pulls citations from all of them. Each H2 should stand alone as the answer to a distinct sub-question, not just subdivide the headline keyword. This is measurable, not theoretical: pages that rank for the fan-out sub-queries are **161% more likely to be cited in AI Overviews** than pages that don't (Surfer SEO / Search Engine Land, Dec 2025; `references/geo.md` § "Query fan-out"). For content that should be both findable in Google *and* cited by ChatGPT, Perplexity, and AI Overviews, load `references/geo.md`.
 
 ### 1.4 What is currently winning vs. losing
 
@@ -194,6 +194,7 @@ Decide the output type and load the matching reference file from `references/`. 
 | Article / blog post / SEO content | `references/seo-article.md` |
 | AI-search citation strategy (GEO/AEO/LLMO) | `references/geo.md` |
 | Score a draft's AI-citability (0–100 paragraph-by-paragraph audit) | `references/citability-scoring.md` |
+| Refresh / update / republish an existing article (rank decay, new-year hub refresh) | `references/content-refresh.md` |
 | Head-to-head competitor comparison ("how do I outrank X", "why do they get cited") | `references/competitor-compare.md` |
 | Regulated vertical (financial, medical, legal, etc.) **or AI-disclosure compliance (EU AI Act / SB 942 / platform C2PA / JUMBF cross-post)** | `references/compliance.md` |
 | LinkedIn post or carousel | `references/linkedin.md` |
@@ -266,7 +267,8 @@ When invoked:
 ## What this skill cannot do
 
 - **No skill substitutes for human compliance review.** Disclaimer templates are starting points, not legal advice. Regulated content should be cleared by an internal or contracted compliance officer before publication.
-- **Search and platform policy moves fast.** This skill reflects April 2026 state. Algorithm changes — especially LinkedIn's quarterly shifts and X's monthly open-source updates — require quarterly reverification.
+- **Search and platform policy moves fast.** This skill reflects September 2026 state. Algorithm changes — especially LinkedIn's quarterly shifts and X's monthly open-source updates — require quarterly reverification.
+- **AI-citation shares are volatile month to month, not a stable baseline.** ChatGPT's Reddit citation share swung from roughly 60% to roughly 10% within September 2025 alone after the Perplexity-Reddit lawsuit fallout (`references/geo.md` § "Platform → LLM citation routing"). Treat GEO as a position to defend quarterly, not a one-time optimization pass — a citation-source mix measured today can be materially different in three months.
 - **AI detection tools are imperfect.** Originality.ai, GPTZero, Copyleaks, Turnitin produce false positives on careful human writing and false negatives on lightly edited AI text. Use them as sanity checks, not gates.
 - **The biggest publication risk is not Google.** It is shipping a draft that violates a vertical regulation because no human reviewed it. Build a human gate between Claude's output and publication.
 - **No launch-day operations.** For Product Hunt and Reddit specifically, Pubcraft drafts the copy. It does not coordinate hunter outreach, manage waitlists, or post on a schedule. That's an ops layer outside this skill's scope.

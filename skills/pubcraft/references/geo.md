@@ -11,11 +11,11 @@ GEO (also called AEO — Answer Engine Optimization, or LLMO) is optimizing cont
 
 By May 2026, AI-assisted search is roughly 30–35% of all search activity. Sites that rank well organically are *not* automatically cited by LLMs; the retrieval and ranking layers are different.
 
-Google's official **AI Features and Your Website** guide (Search Central, refreshed May 2026) confirms the underlying mechanism: AI Overviews and AI Mode use **retrieval-augmented generation (RAG)**, which Google calls "grounding," to pull from "core Search ranking systems" before composing the answer. AI Overview eligibility is gated on organic rank in the top 10, plus a re-ranking pass for direct-answer extractability. Pages that are uncrawlable, JavaScript-walled, or blocked in `robots.txt` are categorically excluded.
+Google's official **"Optimizing your website for generative AI features on Google Search"** guide (Search Central, published May 15 2026, updated July 10 2026 — https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) confirms the underlying mechanism: AI Overviews and AI Mode use **retrieval-augmented generation (RAG)**, which Google calls "grounding," to pull from "core Search ranking systems" before composing the answer via query fan-out. AI Overview eligibility is gated on organic rank in the top 10, plus a re-ranking pass for direct-answer extractability. Pages that are uncrawlable, JavaScript-walled, or blocked in `robots.txt` are categorically excluded.
 
-**Why GEO matters in dollars, not just visibility:** ChatGPT referrals convert at ~14.2% versus ~2.8% for traditional organic search (Sedestral, 2026) — roughly 5× the per-visit conversion rate. AI Overviews now appear in 200+ countries across 40 languages, consume 42–48% of above-the-fold real estate, and trigger on 88% of informational queries. Pages ranking #1 organically saw a **34.5% CTR decline** when an AI Overview appeared (Semrush 10M-keyword study). Citations are becoming more valuable per-visit than rank.
+**Why GEO matters in dollars, not just visibility:** ChatGPT referrals convert at ~14.2% versus ~2.8% for traditional organic search (Sedestral, 2026) — roughly 5× the per-visit conversion rate. AI Overviews now appear in 200+ countries across 40 languages, consume 42–48% of above-the-fold real estate, and trigger on 88% of informational queries. The CTR hit for top-ranking pages when an AI Overview appears has been worsening, not stabilizing: **34.5% lower average CTR** in a Semrush study roughly eight months before, rising to **58% lower average CTR** in Ahrefs' May 19 2026 analysis (300,000 keywords, GSC data comparing December 2023 to December 2025 — https://ahrefs.com/blog/ai-overviews-reduce-clicks/). Citations are becoming more valuable per-visit than rank.
 
-## AI search market share (early 2026)
+## AI referral traffic to websites (Similarweb, January 2026)
 
 | Engine | Share of AI search |
 |---|---|
@@ -26,7 +26,7 @@ Google's official **AI Features and Your Website** guide (Search Central, refres
 | Perplexity | ~2.0% |
 | Claude | ~2.0% |
 
-ChatGPT processes 250–500M weekly queries; Perplexity ~50M but disproportionately influential among researchers, analysts, and developers. Optimize first for ChatGPT and Gemini; treat Perplexity as a high-leverage citation surface for B2B/research-led content.
+This is a moving target: Similarweb has ChatGPT's share of AI-referral traffic falling from 86.7% (Jan 2025) to 64.5% (Jan 2026) as Gemini rose from 5.7% to 21.5% over the same window and overtook Perplexity (SE Ranking, ~Jan 2026). Statcounter, using a different methodology, puts ChatGPT at ~76.85% of AI referral traffic in April 2026 — keep the two metrics distinct rather than averaging them. ChatGPT processes 250–500M weekly queries; Perplexity ~50M but disproportionately influential among researchers, analysts, and developers. Optimize first for ChatGPT and Gemini; treat Perplexity as a high-leverage citation surface for B2B/research-led content.
 
 ## Query fan-out — the mechanism that changes how to structure an article
 
@@ -52,11 +52,13 @@ The practical consequences:
 
 **The "hyper long-tail trap": 27% / 66%.** Empirical fan-out audits (higoodie, 2026) find only **27% of fan-out sub-queries are stable across runs**; **66% appear in just 1 of 10 runs** of the same head query. Targeting individual fan-out variants is therefore probabilistic, personalized, and a budget sink. Aggregate signals across 20–30 representative head queries instead and structure for the *stable themes*, not the long-tail variants. The 27%/66% spread is the strongest empirical case for pubcraft's existing rule against thin per-variant pages.
 
+**Why coverage is measurable.** Surfer SEO / Search Engine Land (Dec 2025; 10,000 keywords, 33,000 fan-out queries, 173,902 URLs) found pages that rank for the fan-out sub-queries are **161% more likely to be cited in AI Overviews** than pages that don't; 51% of cited pages rank for the main query plus at least one fan-out variant, and 19.6% rank for the main query only (Spearman correlation 0.77 between fan-out ranking breadth and citation likelihood — https://searchengineland.com/ai-overview-fan-out-rankings-boost-citation-odds-study-466426). Operational rule: build a tight cluster of roughly **15–20 interlinked pages** covering the category's question-space, rather than one page per keyword — breadth of fan-out coverage across the cluster is what moves citation odds, not depth on any single query.
+
 **Google vs. OpenAI grounding behavior.** Google tends to ground a single claim with multiple sources (broad passage coverage wins); OpenAI tends to map one claim to one URL (one comprehensive source wins). The same article can be optimized for both: write self-contained passages *and* keep one canonical anchor page. If you have to choose, choose by which surface drives more of your conversions.
 
 ## What Google explicitly says you DO NOT need (May 2026 official guidance)
 
-Pubcraft has been advising this for a year on empirical grounds; Google's May 2026 guide now confirms it on the record. Quote Google's framing when a user pushes for any of these:
+Pubcraft has been advising this for a year on empirical grounds; Google's May 2026 guide (updated July 10 2026) now confirms it on the record: AEO/GEO "is still SEO" — the retrieval layer runs RAG plus query fan-out over the same core index, not a parallel AI-specific system. You can ignore llms.txt/AI text files, content chunking, AI-specific rewrites, inauthentic mentions, and over-indexing on structured data. Quote Google's framing when a user pushes for any of these:
 
 - **No `llms.txt` file.** Google: "You don't need to create new machine readable files, AI text files, markup, or Markdown." See § "llms.txt" below for the empirical study and the hygiene case.
 - **No AI-specific schema or markup.** Google: "Structured data isn't required for generative AI search." Continue to use `Article` / `Dataset` / `Organization` / `Person` schema for rich-result eligibility and traditional SEO; they remain high-leverage. Stop hunting for an "AI Overview schema type": none exists.
@@ -64,19 +66,25 @@ Pubcraft has been advising this for a year on empirical grounds; Google's May 20
 - **No keyword-stuffed long-tail prose.** "AI systems understand synonyms and general meanings. Don't worry about long-tail keywords or capturing every variation." Write naturally; rely on query fan-out to handle the surface variations.
 - **No inauthentic "mentions."** Google: "Seeking inauthentic 'mentions' across the web isn't as helpful." See § "Brand-mention optimization" below for the earned-vs-placed pattern and the FTC-liability angle.
 
+None of the above is the winning axis. Google names that explicitly too: **valuable, non-commodity content with a unique point of view** is what generative features reward (see § "What gets cited" below for the commodity-vs-first-hand contrast table). Structured data, files, and chunking are hygiene at best; a distinct point of view is the lever.
+
 ## The four AI search surfaces (and how each picks citations)
 
-**Important scoping note**: Google's May 2026 *AI Features and Your Website* guidance applies to **Google's own AI surfaces** (AI Overviews, AI Mode). It does *not* speak for ChatGPT, Claude, Perplexity, Gemini, or Copilot, which use different retrieval stacks and different ranking inputs. When Google says "you don't need llms.txt / AI schema / chunking," that's true for Google. ChatGPT Search (Bing-backed), Perplexity (own crawler), and Claude (own web search) make their own decisions. Optimize for each surface separately; do not treat one vendor's stance as universal.
+**Important scoping note**: Google's May 2026 *AI Features and Your Website* guidance applies to **Google's own AI surfaces** (AI Overviews, AI Mode). It does *not* speak for ChatGPT, Claude, Perplexity, Gemini, or Copilot, which use different retrieval stacks and different ranking inputs. When Google says "you don't need llms.txt / AI schema / chunking," that's true for Google. ChatGPT Search, Perplexity (own crawler), and Claude (own web search) make their own decisions. Optimize for each surface separately; do not treat one vendor's stance as universal.
 
 
 
 1. **Google AI Overviews** — top-of-SERP generative answers. Heavily favors pages that already rank in the top 10 organic results, but adds its own re-ranking based on direct-answer extractability. **Practical implication:** rank organically *and* structure for snippet extraction (40–60 word direct answers under H2 questions).
 
-2. **ChatGPT Search / SearchGPT** — uses a Bing-backed retrieval layer with custom re-ranking. Citation patterns favor: clear authorship, recent dateModified timestamps, structured data, and content that directly answers the verbatim user query. Reddit, Wikipedia, and Stack Overflow are massively over-represented.
+2. **ChatGPT Search / SearchGPT** — no longer accurately described as "Bing-backed." ChatGPT's retrieval is hybrid: OpenAI's own index plus licensed SERP data, and the mix has shifted toward Google. Profound's citation-alignment data shows ChatGPT citations' Bing alignment falling from ~26% to ~8% while Google alignment rose from ~12% to ~33% across 2025–2026. The practical floor is unchanged regardless of the mix: stay indexed in **Bing Webmaster Tools**, allow **OAI-SearchBot**, and treat a `noindex` tag as the only real opt-out. Two more constraints worth planning around: ChatGPT cites only **~15%** of the pages it retrieves, and roughly **44.2%** of its citations come from the first 30% of a page (2026 industry studies; directional, not Google-grade). Citation patterns still favor clear single-author bylines, recent `dateModified`, and content that directly answers the verbatim user query.
 
-3. **Perplexity** — most aggressive about citation transparency (4–6 numbered sources per answer on average). Favors fresh, statistics-dense, well-cited content. Indexes near-daily; freshness is weighted heavily. Clear patterns: pages with numbers, named experts, and explicit "as of [date]" framing get cited far more than evergreen prose. **93% zero-click rate** — being cited is brand exposure, not traffic; budget accordingly.
+3. **Perplexity** — most aggressive about citation transparency, real-time RAG, and typically cites **~5–15 sources** per answer. Favors fresh, statistics-dense, well-cited content; indexes near-daily and is sensitive to both freshness and author-entity signals (named, credentialed authors). Clear patterns: pages with numbers, named experts, and explicit "as of [date]" framing get cited far more than evergreen prose. **93% zero-click rate** — being cited is brand exposure, not traffic; budget accordingly. Allow both **PerplexityBot** and **Perplexity-User** in `robots.txt`.
 
-4. **Claude / Gemini / Copilot** — each has its own retrieval. Claude's web search (when enabled) prefers recent, well-structured pages with primary-source links. Gemini integrates Google's retrieval. Copilot uses Bing.
+4. **Claude** — web search (when enabled) is powered by **Brave Search**, prefers recent, well-structured pages with primary-source links, and skews toward `/blog/` and listicle-shaped URLs plus content carrying an explicit year token in the freshness signal.
+
+5. **Gemini** — grounded in Google's own index plus the **Knowledge Graph**. The lever is the same as classic Google technical eligibility (crawlability, indexability, structured data) combined with entity completeness (a fully fleshed-out Organization/Person graph), not a separate optimization track.
+
+6. **Copilot** — uses Bing's retrieval and ranking directly.
 
 ## Platform → LLM citation routing (the exclusivity coefficients)
 
@@ -104,12 +112,12 @@ Different AI engines apply materially different weights to the same content sign
 | **Perplexity** | Freshness 87 | Re-stamp date-sensitive pages annually; lead with the most recent dated stat. |
 | **Grok** | Technical Performance 76 | Server-render, fast LCP, clean HTML; janky pages get demoted regardless of content. |
 | **Google AI Mode** | Localization 80, Sentiment Weighting 59 | Geographic specificity (city, state, region) and balanced tone outweigh keyword density. |
-| **ChatGPT Search** | Mixed — leans on Bing's rank + clean authorship | Optimize as if for Bing organic plus a clear single-author byline. |
+| **ChatGPT Search** | Mixed — hybrid own-index + licensed SERP retrieval, shifting toward Google alignment | Stay indexed in both Google and Bing; keep a clear single-author byline; expect only ~15% of retrieved pages to actually get cited. |
 
 Two quantified content levers from the same study, applied across engines:
 
 - **Peer-reviewed citations: +17% topical-authority lift.** Linking to one or two `.edu` / journal sources moves the entire page's topical-authority score in Claude and Perplexity audits. Worth pursuing for YMYL and any technical-expertise content.
-- **FAQPage schema on Perplexity-targeted pages: +31% direct-answer retrieval boost.** Even though Google has restricted FAQ rich-result *visibility* (see `seo-article.md` § Schema markup), the schema markup still drives a 31% lift on Perplexity citation rate. Build the FAQ from People-Also-Ask, not invented prompts.
+- **FAQPage schema on Perplexity-targeted pages: +31% direct-answer retrieval boost — treat this as a single-vendor claim, not a settled lever.** Digital Applied's April 2026 study (92 domains, 6,840 prompts) found FAQ-schema stuffing, schema-only optimization, and brand-density "theater" produced citation lifts within margin of error, while opinion density, verb-rich attribution, and prose-first structure moved citations (directional, single vendor). The two findings aren't necessarily contradictory — the older number may reflect FAQ *content* extraction, not the schema markup itself. Practical rule: build FAQ content (question-format headings, 50–150 word answers from People-Also-Ask) because it aids passage extraction; do not add FAQPage schema expecting a Perplexity-specific lift, and remember Google dropped FAQ rich results from Search entirely on May 7, 2026 (`seo-article.md` § Schema markup).
 
 ## What gets cited (the empirical patterns)
 
@@ -126,7 +134,7 @@ The left column is what every SEO-driven site already publishes. The right colum
 Multiple studies through 2025–2026 (Princeton GEO study, BrightEdge GEO benchmark, Ahrefs LLM-citation analysis) converge on:
 
 - **Quotation magnets.** Direct quotes from named sources get extracted and cited disproportionately. "According to [Name], [credential], 'specific quoted claim.'" — this exact structure is what LLMs grab.
-- **Statistics with context.** A statistic with the source name, date, and a one-sentence explanation gets cited 3–4× more often than the same statistic naked. The lift comes from baseline framing, and it applies to *any* statistic, not just first-party data. Three tiers:
+- **Statistics with context.** Aggarwal et al., "GEO: Generative Engine Optimization" (ACM KDD 2024, Princeton/Georgia Tech/AI2/IIT Delhi, 9 tactics tested across 10,000 queries): adding statistics lifted visibility **+41%**, adding quotations lifted visibility **+28%**, and citing external sources lifted visibility **+115% for lower-ranked content** specifically. The same study found keyword stuffing performed *worse* than the unoptimized baseline — treat that as a hard warning against density tactics. The lift from statistics comes from baseline framing, and it applies to *any* statistic, not just first-party data. Three tiers:
   - Naked (weak): "38% of B2B buyers use AI search."
   - Sourced + dated (good): "38% of B2B buyers now use AI search before talking to sales (Forrester, Q4 2025)."
   - Sourced + baseline + named (cite magnet): "38% of B2B buyers now use AI search before talking to sales (Forrester, Q4 2025) — up from 12% in 2024." LLMs quote the whole baseline construction verbatim.
@@ -139,7 +147,7 @@ Multiple studies through 2025–2026 (Princeton GEO study, BrightEdge GEO benchm
 
 - **Pure rephrasing of consensus.** If your post says what every other post says, LLMs have no reason to cite *you* specifically — they'll cite Wikipedia or the highest-authority duplicate.
 - **No primary sources.** LLMs trace claims; pages without citations get treated as unreliable secondary sources.
-- **JavaScript-only rendering.** ChatGPT Search and Perplexity crawl rendered HTML, but Bing's cache (which ChatGPT relies on) still struggles with client-only content. Server-render or use SSG.
+- **JavaScript-only rendering — a hard gate, not a soft penalty.** As of mid-2026 no major AI crawler executes JavaScript: not GPTBot, not OAI-SearchBot, not ClaudeBot, not PerplexityBot. Only Googlebot (AI Overviews/Gemini) and Bingbot (Copilot) render JS at all. Onely's February 2026 analysis found **42% of JS-rendered content never gets indexed by AI systems.** Content must be present in raw server HTML — run the view-source test (view page source, not DevTools' rendered DOM) on anything you expect an AI crawler to cite. Server-render or use SSG; this is not optional for GEO the way it's sometimes debatable for classic SEO.
 - **Anonymous bylines on YMYL.** Same E-E-A-T pressure as Google.
 - **Outdated dateModified.** AI systems weight freshness aggressively for time-sensitive queries. Update + re-stamp annually at minimum.
 
@@ -153,7 +161,18 @@ The proposed `llms.txt` standard (a structured markdown file at root, modeled on
 - **Article schema** with author (Person), datePublished, dateModified, publisher, image. (See `references/seo-article.md`.)
 - **Person schema** on author pages with credentials, sameAs (LinkedIn, Twitter, etc.), jobTitle, knowsAbout.
 - **Clean canonical URLs** — no session params, no fragmented duplicates.
-- **`robots.txt`** that does *not* block GPTBot, ClaudeBot, PerplexityBot, Google-Extended unless you have a strategic reason. Blocking them removes you from training and (often) retrieval.
+- **`robots.txt`** that does *not* block the crawlers that drive citation, unless you have a strategic reason. Blocking the wrong one removes you from training and/or retrieval:
+
+| Crawler | Operator | What it's for |
+|---|---|---|
+| `GPTBot` | OpenAI | Model training only. |
+| `OAI-SearchBot` | OpenAI | **The one that matters for ChatGPT citation** — powers ChatGPT search retrieval. |
+| `ClaudeBot` / `Claude-SearchBot` / `Claude-User` | Anthropic | Training / search indexing / live user-triggered fetches, respectively. |
+| `PerplexityBot` / `Perplexity-User` | Perplexity | Indexing crawl / live user-triggered fetches. |
+| `Google-Extended` | Google | **Training only, for Gemini/Vertex.** Blocking it does *not* remove you from AI Overviews or AI Mode eligibility — that's governed by the standard Googlebot crawl. |
+| `Bingbot` | Microsoft | Powers Copilot. |
+
+- **Cloudflare "mixed-use" default-block warning.** Cloudflare announced (July 1, 2026) that starting **September 15, 2026**, crawlers it classifies as "mixed-use" (blending search, agent, and training traffic) are blocked by default on ad-hosting pages for new customers, new sites, and all free-tier customers, with Pay Per Crawl replaced by Pay Per Use (https://techcrunch.com/2026/07/01/cloudflares-new-policy-pushes-ai-companies-to-pay-for-publishers-content/). If the site sits behind Cloudflare, audit this setting explicitly: a blanket "block AI training crawlers" toggle can catch **Googlebot**, which crawls for both classic search and AI Overviews, and that quietly hurts organic rankings, not just AI visibility. Verify AI Overview eligibility didn't regress after any Cloudflare bot-management change.
 - **Sitemap.xml** with lastmod timestamps.
 
 ## Content patterns to deliberately add
@@ -172,7 +191,9 @@ When drafting an article that should attract citations:
 
 ## Brand-mention optimization (the 2026 frontier)
 
-LLMs increasingly cite *brand names in prose* without linking — "tools like Linear, Notion, and Slate handle this differently." A widely-cited 2026 finding: **brands are ~6.5× more likely to be cited via third-party mentions (Reddit, Hacker News, comparison reviews, trade press, Wikipedia) than via their own domain.** This reframes the brand-mention strategy: the highest-leverage GEO work is often *not* on your own site.
+LLMs increasingly cite *brand names in prose* without linking — "tools like Linear, Notion, and Slate handle this differently." A widely-repeated 2026 figure claims brands are ~6.5× more likely to be cited via third-party mentions (Reddit, Hacker News, comparison reviews, trade press, Wikipedia) than via their own domain — the source of that specific multiplier is unverified, so cite it only as "widely repeated, source unverified," not as a load-bearing number.
+
+What's actually verified: Ahrefs' AI Overview Brand Visibility study (75K brands, Aug 2025, extended Dec 2025 to cover ChatGPT/AI Mode) found **web mentions correlate 0.664** with AI visibility, well above backlinks at **0.218**. Top off-site factors: web mentions 0.664, brand anchors 0.527, brand search volume 0.392 — and YouTube mentions specifically ran ~0.737 in the December follow-up. Ahrefs is explicit in its own writeup: **correlation is not causation**; a strong web-mention correlation doesn't prove that manufacturing mentions causes citations, only that brands people already talk about tend to get cited. Treat this as a reason to earn genuine coverage, not a reason to seed synthetic mentions — Google's May 2026 guidance names "seeking inauthentic mentions across the web" directly as something that "isn't as helpful" (§ "What Google explicitly says you DO NOT need"). This reframes the brand-mention strategy: the highest-leverage GEO work is often *not* on your own site, but it has to be earned, not manufactured.
 
 Getting mentioned this way requires:
 
@@ -229,8 +250,20 @@ You can't directly query "did Perplexity cite me?" at scale, but the five metric
 Instrumentation:
 
 - **Manual prompt audits.** Run the 20–30 head queries through ChatGPT Search, Perplexity, Claude, and AI Overviews monthly. Track all five metrics above per query, then average.
-- **Referrer analytics.** ChatGPT, Perplexity, Claude, and Gemini referrers now show in GA4 (`chatgpt.com`, `perplexity.ai`, `claude.ai`, `gemini.google.com`). Track sessions and conversions; that's what converts the citation work into dollars.
+- **Referrer analytics.** GA4 added **"AI Assistant"** as a built-in Default Channel Group on **May 13, 2026** (Medium = `ai-assistant`), recognizing ChatGPT, Gemini, Copilot, and DeepSeek referrers automatically. The reclassification is **forward-only** — historical Referral-bucketed sessions are not retroactively reclassified. It does **not** recognize Perplexity or Claude, so a custom channel group is still required for full coverage. Use a source regex ordered **above** Referral in the channel-group rules:
+
+  ```
+  chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|grok\.com|deepseek\.com
+  ```
+
+  Track sessions and conversions per engine; that's what converts the citation work into dollars.
+- **Google Search Console "Generative AI performance" report** (launched June 3, 2026) surfaces AI Overview / AI Mode impressions for the property — **impressions only, no clicks or query-level breakdown** yet. Treat it as a directional trend check, not a substitute for the manual prompt audit.
+- **Bing Webmaster Tools "AI Performance" report** (launched Feb 2026) gives the equivalent view for Copilot; check it alongside GSC.
 - **Brand-mention monitoring.** Profound, Otterly.ai, and AthenaHQ automate the manual audit for the brand-mention surface. Worth subscribing once GEO is a strategic channel rather than a side bet.
+
+## Answer-layer audit
+
+Before shipping a content plan, run the top 10–20 buyer-intent queries through **ChatGPT, Perplexity, Google AI Overviews, and Google AI Mode**. For each query, log which domains get cited, then reverse-engineer the cited passage: what claim, what format (definition, stat, table, quote), and where on the page it sits. This is the fastest way to find the gap between what you're publishing and what the answer layer is actually pulling. Cross-reference `references/competitor-compare.md` for the fuller head-to-head methodology.
 
 ## Why citation > sponsored placement (the AI-ads bias data)
 

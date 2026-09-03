@@ -27,6 +27,8 @@ Score every ≥3-sentence paragraph, every table, every list, and every FAQ answ
 - **6–10:** Vaguely related; reader has to interpret.
 - **0–5:** Throat-clearing, transition prose, generic intro. No answer.
 
+**Sub-check:** does a direct 40–60-word answer appear in the **first 30% of the page or section**? ~44.2% of ChatGPT's citations come from the first 30% of a page (2026 industry studies, directional). A block scoring 21–25 on its own merits still loses if it sits past that mark — flag it for promotion rather than scoring it down twice.
+
 ### Self-Containment (0–20)
 Could a stranger drop this paragraph onto X and have it make sense?
 - **17–20:** No backreferences. Names every entity, defines every term, carries its own context.
@@ -50,6 +52,8 @@ Numbers with sources are the citation magnets. This dimension is where most gene
 - **9–12:** A vague quantifier ("most," "more than half") or a number with no source.
 - **5–8:** Frequency claims only ("often," "rarely"), no numbers.
 - **0–4:** No numbers, no sources.
+
+Quantified basis (Aggarwal et al., "GEO: Generative Engine Optimization," ACM KDD 2024, 10,000 queries): adding statistics lifted visibility **+41%**; citing external sources lifted visibility **+115% for lower-ranked content**. Weight statistics-with-sources accordingly, and note that **FAQ-block or schema stuffing scores zero extra here** — Digital Applied's April 2026 study (92 domains, 6,840 prompts) found FAQ-schema stuffing and schema-only optimization produced citation lifts within margin of error; only genuine statistical and sourced content moves this dimension.
 
 ### Uniqueness (0–15)
 If a model could lift it from Wikipedia, it will. To get cited *you* need to say something the consensus source can't.

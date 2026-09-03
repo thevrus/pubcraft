@@ -50,25 +50,31 @@ Section by section, name where you lead **and why it's defensible**:
 
 ### Step E — Where you lose (specific gaps)
 Section by section, name the gap concretely — not "their content is better":
-- **FAQ block (−20):** their FAQ has 12 questions with 80-word answers and FAQPage schema; yours has 5 questions, 30-word answers, no schema. Gap: 7 missing questions, schema absent, answers below Perplexity's extraction threshold.
+- **FAQ block (−20):** their FAQ has 12 questions with 80-word answers built from PAA/fan-out; yours has 5 questions, 30-word answers. Gap: 7 missing questions, answers below Perplexity's extraction threshold. (Schema presence is not the gap — FAQPage schema earns no SERP feature since May 2026 and Digital Applied's April 2026 study found schema-only optimization moves nothing; the gap is content depth.)
 - **Internal links (−estimated):** they link 18 related articles in-body; you have 0. Gap: zero topical-cluster signal.
 
 ### Step F — Win-conditions block (the punchline)
 3–7 specific moves that flip head-to-head outcomes, highest-leverage first. Each move carries six fields:
 
 ```
-### Win condition 1: Expand the FAQ to 12 questions, each ~80 words, and add FAQPage JSON-LD
+### Win condition 1: Expand the FAQ to 12 questions, each ~80 words, built from PAA/fan-out
 - Affects:  FAQ block; Perplexity and Google AIO readiness
 - Flips:    Perplexity head-to-head (currently −20); halves the AIO gap
 - Why:      Perplexity extracts Q&A pairs directly; 80-word answers clear its extraction
-            threshold; FAQPage schema gives a +31% Perplexity citation lift (geo.md)
-- Effort:   medium (7 new PAA-mined Q&A pairs; schema is trivial)
-- Owner:    content (write) + SME (review) + eng (schema)
+            threshold. FAQPage schema is not the lever — Google dropped FAQ rich results
+            from Search May 7, 2026, and schema-only optimization is documented to move
+            nothing (Digital Applied, April 2026). The content itself, not the markup, is
+            what gets extracted.
+- Effort:   medium (7 new PAA-mined Q&A pairs)
+- Owner:    content (write) + SME (review)
 ```
 
 Build the FAQ questions from People-Also-Ask on the target query, never invented prompts (`seo-article.md` § "Schema markup").
 
-### Step G — Defend-the-wins block (often forgotten)
+### Step G — AI answer-layer audit
+Run the target query (and 2–3 close fan-out variants) through ChatGPT, Perplexity, Google AI Overviews, and Google AI Mode directly. Log which of the compared URLs actually gets cited on each surface, and reverse-engineer the exact passage the engine pulled — this confirms (or corrects) the per-engine head-to-head table built from the scoring rubric alone, since the rubric predicts citability but this step observes it. See `geo.md` § "Answer-layer audit."
+
+### Step H — Defend-the-wins block (often forgotten)
 Remind the user what NOT to dilute, so an editor doesn't "smooth out" the sourced statistic in a later pass and lose the citation advantage:
 
 ```
@@ -81,13 +87,14 @@ Remind the user what NOT to dilute, so an editor doesn't "smooth out" the source
 
 ## Output structure
 
-The competitor-compare report has six parts, in this order:
+The competitor-compare report has seven parts, in this order:
 1. **Inputs** — your URL, each competitor URL, target query.
 2. **Per-engine head-to-head** (executive view).
 3. **Per-section head-to-head** (detailed view).
 4. **Where you win** (defensible advantages, with reasons).
 5. **Where you lose** (specific gaps, with reasons).
-6. **Win-conditions block** (3–7 prioritized moves) + Defend-the-wins reminder.
+6. **AI answer-layer audit** (observed citations vs. predicted).
+7. **Win-conditions block** (3–7 prioritized moves) + Defend-the-wins reminder.
 
 With multiple competitors, show one column per competitor — never average them. The question is "who specifically beats us where," not "what's the field average."
 
