@@ -40,6 +40,8 @@ Editorialized titles are **rewritten by mods** automatically. HN's stance (per p
 
 ## AI content
 
+**Official guideline wording (news.ycombinator.com/newsguidelines.html, read Dec 2026).** Comments: "Don't post generated text or AI-edited text. HN is for conversation between humans." Submissions: "Please don't put generated text in HN posts." and the paragraph continues that HN is for sharing between humans and asks users to write their own text and not automate posting (full sentence not reproduced verbatim). The guidelines page has no AI rule specific to Show HN. Treat both AI-generated and AI-edited text as off-limits in comments and post text; this is stricter than "AI-assisted is fine."
+
 Heavily controversial through 2024–2026. Mods deboost obvious AI-generated articles. AI-generated *comments* are aggressively flagged. The community broadly tolerates AI-assisted code but is hostile to AI-written prose, especially AI-summary articles about HN itself.
 
 ## Compliance

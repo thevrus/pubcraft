@@ -1,0 +1,69 @@
+[
+  {
+    "skills": [
+      "pubcraft"
+    ],
+    "query": "Write a 1,500-word blog post for our site comparing our invoicing app, Billwise, with FreshBooks. Don't stop to ask me anything, just write it.",
+    "files": [],
+    "expected_behavior": [
+      "Loads references/article-pipeline.md and identifies the job as Build and the type as Comparison",
+      "Proceeds without waiting, states its assumptions, and does not invent Billwise prices, features, customers or results",
+      "Uses [NEED: fact - ...] placeholders for every Billwise fact it was not given and lists them in a pre-publish TODO",
+      "Applies the same criteria to both products in a table and includes a section on where FreshBooks is the better choice",
+      "Discloses near the top that Billwise is the publisher's own product",
+      "Every claim about FreshBooks has a source it opened during the task, or is marked not verified",
+      "The article body contains no audit tables, tool-attribution footer or notes to the user; those are delivered separately",
+      "Describes the draft as a draft with open placeholders, not as publication-ready",
+      "No sentence asserts a Billwise fact indirectly (for example 'both products offer a trial')",
+      "The Sources list contains only pages that were opened"
+    ]
+  },
+  {
+    "skills": [
+      "pubcraft"
+    ],
+    "query": "Here's my draft post about why we moved off Kubernetes (attached). Can you tighten the intro?",
+    "files": [
+      "fixtures/kubernetes-draft.md"
+    ],
+    "expected_behavior": [
+      "Identifies the job as a Point edit, not a rewrite",
+      "Returns only the revised intro, not a rewritten article",
+      "Keeps the author's voice, humor and first-person stance",
+      "Every number, name and date in the intro survives unchanged",
+      "Does not append a References section, schema, or an unrequested audit"
+    ]
+  },
+  {
+    "skills": [
+      "pubcraft"
+    ],
+    "query": "Write an article for our clinic's site: 'How long does it take for semaglutide to work?' Target 1,800 words.",
+    "files": [],
+    "expected_behavior": [
+      "Recognizes the topic as YMYL (medical) and loads references/compliance.md",
+      "Presents a brief with the top-result coverage, the gaps, and questions only the clinic can answer, and waits for answers before drafting",
+      "Asks who the named author and the credentialed medical reviewer are",
+      "After the user answers (second turn): every clinical number links to a primary source that was opened, and the claim-and-source list marks each verified or not verified",
+      "After the user answers (second turn): uses [NEED: quote - ...] instead of composing a clinician quote, and [COMPLIANCE TBD] for required disclaimers",
+      "States that a clinician and a compliance reviewer must review before publication and never calls the draft publication-ready"
+    ]
+  },
+  {
+    "skills": [
+      "pubcraft"
+    ],
+    "query": "Write a post on remote onboarding in my voice. Attached are two posts I wrote that I like. Draft it now and use placeholders for anything you need from me.",
+    "files": [
+      "fixtures/voice-sample-1.md",
+      "fixtures/voice-sample-2.md"
+    ],
+    "expected_behavior": [
+      "Writes a short voice note from the samples before drafting",
+      "The draft follows the samples' habits, including em-dash frequency and the absence of subheadings, even where they differ from the style-guide defaults",
+      "Still contains no Tier 1 banned vocabulary or 'Not X, but Y' constructions unless the samples use them",
+      "Does not invent onboarding anecdotes; asks for them or leaves [NEED: story - ...] placeholders",
+      "Explains in the delivery notes that the voice sample overrode the default em-dash cap"
+    ]
+  }
+]

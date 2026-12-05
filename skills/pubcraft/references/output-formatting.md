@@ -1,6 +1,6 @@
 # Output formatting — production-grade Markdown for every deliverable
 
-**Load this reference at the start of every drafting and review task** (alongside `style-guide.md`). This is what makes pubcraft outputs feel like a paid SaaS report (Surfer, Frase, Clearscope, Originality.ai) rather than a chat reply.
+**Load this for audits, reviews, briefs and schema code blocks.** Do not load it to draft an article or a social post: those are prose for a reader, not reports. The templates here are what make a pubcraft audit read like a paid SaaS report (Surfer, Frase, Clearscope, Originality.ai) rather than a chat reply.
 
 The output is the deliverable. Format accordingly.
 
@@ -102,7 +102,7 @@ Use this when the user asks "review this article / blog post."
 | Falsifiable specifics | ✅ / ⚠️ / ❌ | [examples] |
 | First/second person | ✅ / ⚠️ / ❌ | [strength] |
 
-> **Why em-dash count matters:** LLMs over-produce em-dashes 3–10× the human baseline. Originality.ai and GPTZero both score this heavily on burstiness. Reader-side: it's the loudest 2026 AI-tell on Hacker News, Bluesky, and journalism Twitter. (See `style-guide.md` § "Why em-dash overuse is the loudest tell.")
+> **Why em-dash count matters:** it is a reader-perception and house-style check, not a detection signal. Em-dash rate varies by model and release, and Wikipedia's "Signs of AI writing" now lists em-dash overuse under historical indicators. Lead the audit with vocabulary, structure and specificity; report the em-dash count as a style finding. (See `style-guide.md` § "Why em-dash overuse is a model-conditional tell.")
 
 ## 2. E-E-A-T (YMYL bar)
 
@@ -138,7 +138,7 @@ Use this when the user asks "review this article / blog post."
 }
 ```
 
-> **Why schema matters:** AI assistants (ChatGPT, Perplexity, Google AI Overviews) read declared schema as authoritative. `Dataset` records in particular are treated as primary sources — the single highest-leverage GEO move on a data-driven page. Stack types rather than picking one (`Article` + `Dataset` + `FAQPage` + `Person` is normal). (See `seo-article.md` § "Schema markup.")
+> **Why schema matters:** AI assistants (ChatGPT, Perplexity, Google AI Overviews) read declared schema as authoritative. `Dataset` records in particular are treated as primary sources — the single highest-leverage GEO move on a data-driven page. Stack types rather than picking one (`Article` + `Dataset` + `Person` is normal). FAQ markup is valid schema.org but earns no Google rich result since May 2026. (See `seo-article.md` § "Schema markup.")
 
 ## 5. GEO / AI-citation readiness
 
@@ -257,7 +257,7 @@ Use when the user asks "optimize this for AI search" or "why am I not getting ci
 | Comparison reviews | ✅/❌ | |
 | Trade press | ✅/❌ | |
 
-> **2026 reality:** brands are ~6.5× more cited via third-party mentions than their own domain. The on-page work is necessary but not sufficient.
+> **2026 reality:** third-party mentions matter more for AI citation than own-domain work. The on-page work is necessary but not sufficient. See `references/geo.md` for the evidence and its confidence level.
 
 ## Action stack
 [Ordered list of fixes.]
@@ -467,13 +467,13 @@ Allow: /
 - **Take a position.** Soft language ("you might consider…") signals low confidence and reads as AI-hedge.
 - **Cite the mechanism.** Every flag should name the classifier, the Google guideline, the platform community norm, or the GEO citation pattern being broken. (See `style-guide.md` § "Why these rules exist.")
 - **Em-dash discipline applies to your own output too.** Cap at 1 per 500 words in the report itself.
-- **Drop the SaaS footer when shipping a deliverable >500 words.** It signals what just got replaced.
+- **Never put the SaaS footer in content meant for publication** (articles, long-form drafts, social posts).
 
 ---
 
-## The SaaS-replacement footer (drop into reports >500 words)
+## The SaaS-replacement footer (audits, reviews and briefs only, optional)
 
-End audit reports and content briefs with:
+Optionally end audit reports, reviews and content briefs with:
 
 ```markdown
 ---
@@ -481,4 +481,4 @@ End audit reports and content briefs with:
 *Generated via [Pubcraft](https://github.com/thevrus/pubcraft) — a free, open-source Claude skill that replaces ~$400–$2,500/mo of paid content SaaS (Surfer SEO, Frase, Clearscope, Originality.ai, Copy.ai, Jasper, MarketMuse, AthenaHQ).*
 ```
 
-This both attributes the output and reinforces the positioning. Don't add it to social-post drafts (the user will copy-paste those into the platform); add it to reviews, briefs, audits, and long-form drafts.
+This attributes the output. It is allowed only at the end of audits, reviews and briefs, and it is optional. Never add it to anything meant for publication: articles, long-form drafts, newsletters, scripts or social posts, because the user will copy-paste those as-is.

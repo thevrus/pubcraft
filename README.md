@@ -8,7 +8,7 @@ It does the research, cites every number, enforces a banned-words list, and expl
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://www.anthropic.com/claude-code)
-[![Version](https://img.shields.io/badge/version-0.8.0-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.0-blue)](./CHANGELOG.md)
 [![skills.sh](https://img.shields.io/badge/skills.sh-listed-000000)](https://www.skills.sh/thevrus/pubcraft/pubcraft)
 
 [![⬇ Download pubcraft.skill (one-click chat install)](https://img.shields.io/badge/⬇_Download-pubcraft.skill-0066FF?style=for-the-badge)](https://github.com/thevrus/pubcraft/releases/latest/download/pubcraft.skill)
@@ -50,15 +50,15 @@ Ask for a mortgage article and pubcraft surfaces TILA, Reg Z, RESPA, ECOA, Fair 
 *Why:* Google QRG treats YMYL trust as the dominant E-E-A-T pillar; named credentialed authors gained 15–25% in the [March 2026 core update](./skills/pubcraft/SOURCES.md#1-google--search-quality-ranking-and-updates).
 
 **🤖 Built for AI search citation, not just clicks.**
-Dedicated GEO (Generative Engine Optimization) reference covers what gets cited by ChatGPT (~64.5% of AI search), Gemini (~21.5%), Perplexity, Claude, and Google AI Overviews. ChatGPT referrals convert at ~14.2% versus ~2.8% from organic. Being cited matters more per visit than ranking. Includes the empirical pattern that brands are ~6.5× more cited via third-party mentions than their own domain.
+Dedicated GEO (Generative Engine Optimization) reference covers what gets cited by ChatGPT, Gemini, Perplexity, Claude, and Google AI Overviews, with dated share tables that name their tracker. ChatGPT referrals convert at ~14.2% versus ~2.8% from organic. Being cited matters more per visit than ranking. Includes why third-party mentions matter more for AI citation than own-domain work.
 *Why:* [Princeton GEO study](./skills/pubcraft/SOURCES.md#2-ai-search--geo--aeo--llmo) (statistics-with-context cited 3–4× more), Sedestral 2026 conversion data, Ahrefs/BrightEdge brand-mention analyses.
 
 **📜 2026-current AI disclosure rules.**
-TikTok C2PA. YouTube synthetic-content toggle. Meta auto-labeling. EU AI Act Article 50 (effective Aug 2, 2026, fines up to €15M or 3% global turnover). California SB 942 / AI Transparency Act (effective Jan 1, 2026, covered providers). The JUMBF-stripping reality on LinkedIn / X / Bluesky / Threads cross-posts and the hybrid embed + visible-label + sidecar pattern that survives it. Pubcraft knows which apply per surface and per audience.
+TikTok C2PA. YouTube synthetic-content toggle. Meta auto-labeling. EU AI Act Article 50 (effective Aug 2, 2026, fines up to €15M or 3% global turnover). California SB 942 / AI Transparency Act (operative Aug 2, 2026 after AB 853, covered providers). The JUMBF-stripping reality on LinkedIn / X / Bluesky / Threads cross-posts and the hybrid embed + visible-label + sidecar pattern that survives it. Pubcraft knows which apply per surface and per audience.
 *Why:* [EU AI Act Article 50, California SB 942, C2PA Content Bindings spec](./skills/pubcraft/SOURCES.md#6-compliance-and-disclosure), YouTube mandatory disclosure (May 21, 2025), TikTok C2PA auto-labeling (1.3B+ videos since Jan 2025).
 
 **📦 Progressive-disclosure architecture.**
-The skill is split across 21 reference files and loaded on demand. Per-task context is ~400 lines, not 1,300. Faster, cheaper, more focused.
+The skill is split across 25 reference files and loaded on demand. An article task loads the pipeline, the style guide and the SEO reference; a social post loads the style guide and one platform file. Faster, cheaper, more focused.
 *Why:* Anthropic's [Agent Skills design pattern](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/skills-quickstart). Load only what the task needs.
 
 ---
@@ -139,7 +139,7 @@ Same brief. Different planet.
 | **Quora** | State of the platform in 2026, where it still pays off, where it doesn't |
 | **Indie Hackers** | The canonical "I built X in N months and it makes $Y" milestone format |
 | **Dev.to / Hashnode** | Canonical-URL strategy, code-block ratios, why hallucinated APIs are unforgivable |
-| **Compliance** | Financial, investment, medical, legal, insurance, cannabis/gambling/alcohol, plus EU AI Act Article 50 (Aug 2, 2026) and California SB 942 / AI Transparency Act (Jan 1, 2026); JUMBF-stripping caveat for cross-platform repost (LinkedIn / X / Bluesky / Threads) with the hybrid embed + visible-label + sidecar pattern; escalation callouts for urgent-variant resources across health/financial/legal/investment |
+| **Compliance** | Financial, investment, medical, legal, insurance, cannabis/gambling/alcohol, plus EU AI Act Article 50 (Aug 2, 2026) and California SB 942 / AI Transparency Act (operative Aug 2, 2026); JUMBF-stripping caveat for cross-platform repost (LinkedIn / X / Bluesky / Threads) with the hybrid embed + visible-label + sidecar pattern; escalation callouts for urgent-variant resources across health/financial/legal/investment |
 
 ---
 
@@ -235,11 +235,12 @@ Optimize this article for AI search — I want to be cited in Perplexity and AI 
 
 ```
 skills/pubcraft/
-├── SKILL.md                    # universal context (~245 lines, always loaded)
+├── SKILL.md                    # universal context (~255 lines, always loaded)
 ├── SOURCES.md                  # bibliography for every claim — used to cite mechanisms
-├── references/                 # 23 platform/topic files, loaded on demand
-│   ├── style-guide.md          # anti-AI-slop rules + "Why these rules exist" — load-always
-│   ├── output-formatting.md    # Markdown templates, evidence rubric, ASCII charts — load-always
+├── references/                 # 25 platform/topic files, loaded on demand
+│   ├── article-pipeline.md     # order of work for any article: brief, voice, research, draft, citation check, edit, review
+│   ├── style-guide.md          # anti-AI-slop rules + "Why these rules exist" (loaded for all drafting)
+│   ├── output-formatting.md    # report templates for audits, reviews and briefs (not loaded for articles)
 │   ├── seo-article.md          # article structure + production checklist
 │   ├── geo.md                  # AI-search citation strategy
 │   ├── citability-scoring.md   # 0–100 paragraph-level citability audit rubric
@@ -256,7 +257,7 @@ skills/pubcraft/
     └── product-hunt-example.md
 ```
 
-A typical task loads `SKILL.md + style-guide.md + output-formatting.md + one platform reference`, about 400 lines. `SOURCES.md` loads only when Claude cites a specific source.
+An article task loads `SKILL.md + article-pipeline.md + style-guide.md + seo-article.md`. A social task loads `SKILL.md + style-guide.md + one platform reference`. `SOURCES.md` loads only when Claude cites a specific source.
 
 ---
 
@@ -291,4 +292,4 @@ MIT. See [LICENSE](./LICENSE).
 
 ---
 
-**Version:** 0.8.0 · **Last research date:** September 2026 · **Author:** thevrus
+**Version:** 0.9.0 · **Last research pass:** December 2026 (compliance, GEO, Google updates, style; other platform files carry their own dates) · **Author:** thevrus

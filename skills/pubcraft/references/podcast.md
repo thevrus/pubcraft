@@ -54,7 +54,7 @@ The rising 2025–2026 format. Show notes function as a **standalone blog post o
 ### Recommended 2026 stack
 
 1. **In-app show notes (Apple/Spotify):** 200–500 words. Hook in line 1, 3–5 bullet takeaways, timestamps, 3–5 links, guest bio, one CTA.
-2. **Website show notes (your own domain):** 1,500–2,500 words. Treat as a blog post. H2s/H3s targeted at search queries, embedded player, structured data (PodcastEpisode, AudioObject, FAQPage JSON-LD), full edited transcript at the bottom.
+2. **Website show notes (your own domain):** 1,500–2,500 words. Treat as a blog post. H2s/H3s targeted at search queries, embedded player, structured data (PodcastEpisode, AudioObject JSON-LD), full edited transcript at the bottom.
 3. **Apple's auto-transcript:** since March 2024 Apple generates this automatically. Best practice in 2026 is to **upload your own polished VTT** (improves accuracy, accessibility, and Apple in-app search ranking).
 
 **The "preview snippet" rule:** Apple/Spotify/Overcast all show ~100–200 characters before the "See more" cut. Front-load the promise:
@@ -99,7 +99,7 @@ The rising 2025–2026 format. Show notes function as a **standalone blog post o
 
 **YouTube** is the largest discovery surface — see `references/youtube-long-form.md` for mechanics. YouTube's Weekly Top Podcast Shows chart ranks by **watch time**, not downloads.
 
-**Podcast SEO via on-website show notes** is the third growth channel. Dedicated episode pages with FAQPage schema, full transcripts, and 1,500–2,500-word summaries can rank in Google for long-tail queries within 4–6 weeks of optimization. ~40% of new listeners discover shows via in-app or web search.
+**Podcast SEO via on-website show notes** is the third growth channel. Dedicated episode pages with full transcripts and 1,500–2,500-word summaries can rank in Google for long-tail queries within 4–6 weeks of optimization. ~40% of new listeners discover shows via in-app or web search.
 
 ## The video podcast reality (2025–2026)
 

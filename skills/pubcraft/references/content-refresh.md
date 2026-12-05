@@ -101,19 +101,19 @@ When sections move or get cut, internal links break. Required:
 
 - Re-check every internal link in the article. Update anchors to match the new section names.
 - Re-check every internal link *to* this article from elsewhere on the site. Update anchors where the topic emphasis has shifted.
-- Add new internal links to articles that have been published since the original. A refresh is the natural moment to re-knit the cluster (see `references/internal-linking.md`).
+- Add new internal links to articles that have been published since the original. A refresh is the natural moment to re-knit the cluster (see the internal-linking section of `references/seo-article.md`).
 - Run the outbound-link check: every external citation should resolve to a 200 status. Replace dead Tier-1 sources with their archived versions only when no live equivalent exists.
 
 ### Step 7 — Update the visible metadata honestly
 
 The metadata is what Google and AI assistants read to weight freshness. Required:
 
-- Bump `dateModified` (both in the visible "Last updated" string and in the Article JSON-LD).
-- Add or refresh a "Last reviewed" date if the article was reviewed by a credentialed expert as part of the refresh.
+- Change `dateModified` (both in the visible "Last updated" string and in the Article JSON-LD) only when the page content substantively changed: updated figures, a corrected claim, a new or rewritten section. Never change `datePublished`.
+- Add or refresh a visible "Last reviewed" date if the article was reviewed by a credentialed expert as part of the refresh. A re-verification that changed nothing updates "Last reviewed", not `dateModified`.
 - Update the byline if the reviewer changed.
 - Add a brief, single-sentence "What changed" note near the top for major refreshes ("Updated [Month YYYY] with current [program/rate/rule] numbers and a new section on [topic]."). This is a trust signal — readers, AI systems, and Google's quality raters all read it as accountability.
 
-Do *not* bump `dateModified` if Steps 1–6 produced no real change. A bumped date on unchanged prose is the lipstick refresh that gets penalized.
+Do *not* change `dateModified` if Steps 1–6 produced no real change; update "Last reviewed" instead. A bumped date on unchanged prose is the lipstick refresh that gets penalized.
 
 ## Update-in-place vs. republish at a new URL
 
@@ -152,7 +152,7 @@ Refreshing for AI-assistant citation is a slightly different operation than refr
 - **Replace at least one statistic with a fresher equivalent** even if the old one was still technically valid. LLMs weight freshness heavily on retrieval.
 - **Add a comparison table** if the topic admits one and didn't have one. Tables are extracted and reformatted by every major LLM as authoritative summaries.
 - **Add a named-expert quote** with credential + date. ChatGPT and Perplexity disproportionately cite content with named-source attributions.
-- **Verify the Article JSON-LD includes a current `dateModified`** — AI assistants read structured data more aggressively than the visible "Last updated" string.
+- **Verify the Article JSON-LD `dateModified` matches the last substantive change** — AI assistants read structured data more aggressively than the visible "Last updated" string.
 - **Run prompt audits before and after** to measure citation lift (20–50 representative queries through ChatGPT, Perplexity, AI Overviews — see `references/geo.md` § Measurement).
 
 ## What not to do
@@ -190,7 +190,7 @@ Before delivering a refreshed article, every item must be checked.
 - [ ] New internal links added to articles published since the original.
 
 **Metadata**
-- [ ] `dateModified` bumped in visible text AND in Article JSON-LD.
+- [ ] `dateModified` changed in visible text AND in Article JSON-LD only if content substantively changed; otherwise only "Last reviewed" updated. `datePublished` untouched.
 - [ ] "Last reviewed" date added or refreshed if a credentialed reviewer touched the piece.
 - [ ] Single-sentence "What changed in [Month YYYY]" note added near the top (for major refreshes).
 - [ ] Byline or reviewer credit updated if the reviewer changed.

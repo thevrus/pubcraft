@@ -5,6 +5,39 @@ All notable changes to Pubcraft will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] — 2026-12-04
+
+### Added
+- **`references/article-pipeline.md`** (new): the order of work for any article. Eleven stages: diagnose the job (build, restore, point edit, refresh, audit), brief with a user checkpoint, voice calibration from the author's own samples, research notes with a gap ledger, skeletons by article type, drafting with `[NEED: ...]` placeholders instead of invention, a citation support check, ordered edit passes with a meaning-preservation check, a fresh-reader review by a context-free subagent, clean delivery with separate notes, and a post-publish measurement plan. Routed from `SKILL.md` for every article task.
+- **Citation support check.** Opening the cited page and finding the supporting passage is now a required stage, not a rule of thumb. A link that loads is not a citation that supports the sentence.
+- **Placeholder protocol.** `[NEED: fact | stat | quote | story - ...]` joins `[COMPLIANCE TBD]`. Open placeholders are listed in a pre-publish TODO; a draft with open placeholders is reported as a draft.
+- **Voice calibration.** A user-supplied writing sample overrides the style defaults, never the fabrication and specificity rules.
+- **Honest-comparison rules** and the rule that internal research never appears in an article as evidence.
+- **Late-2026 AI-writing tells** in `references/style-guide.md` (per Wikipedia "Signs of AI writing", page text as of October 2026): hedging disclaimers about sources, vague expressions of connection, undue emphasis on significance, vocabulary by model era. Plus two named failure modes: "clean but soulless" and uniform paragraph openers.
+- **"Google ranking updates in 2026"** log in `references/seo-article.md` (from the Search Status Dashboard, checked Dec 2026) and a summary of Google's generative-AI content guide.
+- **`evals/evals.json`**: four evaluation scenarios for the article pipeline.
+
+### Changed — corrections
+- **California SB 942 is operative Aug 2, 2026, not Jan 1, 2026** (AB 853, Ch. 674, Stats. 2025). It covers image, video and audio, not text, and names "widely adopted specifications" rather than C2PA. Large-platform duties begin Jan 1, 2027. The unsupported "publisher inherits liability" sentence is softened.
+- **EU AI Act Article 50.** The Aug 2, 2026 date held. Added: Regulation (EU) 2026/1744 (Digital Omnibus on AI) and its Article 50(2) grace period to Dec 2, 2026, now ended; the Code of Practice on marking and labelling (final June 10, 2026); the Article 50(4) editorial-review exemption in the Commission's wording.
+- **Em-dash rule unified.** One cap (one per ~500 words) in every file, including the worked example, reframed as a house-style and reader-perception rule, not a detection signal. Wikipedia now files em-dash overuse under historical indicators (2022 to September 2026). Em-dash claims tied to named model versions are removed.
+- **`dateModified` rule reconciled** across `seo-article.md` and `content-refresh.md`: change it only when content substantively changed; a re-verification with no change updates the visible "Last reviewed" date.
+- **AI traffic-share tables re-dated** in `references/geo.md` with late-2026 Similarweb-based figures; the January 2026 referral table is kept and labeled.
+- **Crawler table rebuilt** from the OpenAI, Anthropic, Perplexity and Google pages (adds OAI-AdsBot, Claude-SearchBot, Claude-User, Perplexity-User). Cloudflare's Sept 15, 2026 change is now described as shipped.
+- **Platform rules:** Hacker News guideline wording on generated and AI-edited text quoted; Substack's AI-text scan (July 2026) and LinkedIn's AI-slop flag (July 2026) added with their source quality labeled.
+- **`SKILL.md` restructured.** Dated landscape facts moved to references. `output-formatting.md` is no longer loaded for article drafting: it is for audits, reviews and briefs. Operating instructions are split by task type (articles, social, audits).
+- **The attribution footer never goes into content meant for publication.** It is optional, and only for audits, reviews and briefs.
+- **Expert quotes are never composed.** `geo.md` previously said to "synthesize from interviews."
+
+### Fixed
+- The ~6.5× third-party-mention figure, demoted to "unverified" in v0.8.0, was still stated as fact in `output-formatting.md` and `README.md`.
+- `FAQPage` removed from the "normal" schema stack in `output-formatting.md`.
+- Leftover conflicts outside the main files: `geo.md` told writers to end each H2 with a summary sentence and to re-stamp `dateModified` annually; `podcast.md` recommended FAQPage schema; `examples/before-after-refactor.md` cited a removed self-check and a flexible em-dash cap; the production checklist demanded quotes and assets the author might not have supplied (now satisfied by a listed placeholder, never by invention).
+- Dead link to a nonexistent `references/internal-linking.md`; internal-link count in the production checklist now follows the length-scaled rule; "five-point" vs "six-point" self-check mismatch; orphan rationale line in `seo-article.md`.
+
+### Removed
+- From `SKILL.md`, `geo.md` and `style-guide.md`: the "AI-assisted search is 30 to 35% of all search" and "~72% of top-10 pages show author credentials" figures (no entry in `SOURCES.md`), and a Reddit citation-share claim that cited a section of `geo.md` which did not contain it.
+
 ## [0.8.0] — 2026-09-03
 
 ### Changed — corrections

@@ -6,7 +6,7 @@ Use this as a reference for the SKILL.md PART 4 self-check applied to a single p
 
 - Topic: a founder essay opener about cash flow.
 - Format: opening 250–350 words of a long-form essay (the rest of the article is out of scope here).
-- Goal: pass every check in the SKILL.md PART 4 five-point self-audit. The rewrite is the test; the diff table is the lesson.
+- Goal: pass every check in the six-point self-check in `references/style-guide.md`. The rewrite is the test; the diff table is the lesson.
 
 ## ❌ Before: what an unaudited draft looks like
 
@@ -52,7 +52,7 @@ The rewrite holds the same argument structure (problem, three practices, close) 
 
 **Why this passes:**
 - Zero Tier-1 banned words.
-- One em-dash in 320 words (≈1.6 per 500 words). Just within budget; the wider style guide allows the cap to flex slightly when the dash carries real syntactic load.
+- One em-dash in 320 words: the most a piece this short gets under the one-per-~500-words cap.
 - Zero "Not X, but Y" or "It's not just X — it's Y" structures.
 - Eight falsifiable specifics: April 2024, $2.4M ARR, 11 days of cash, factor of forty, eleven days, 14 founders since January, $80K on net-90, $40K on net-15, 60-day-overdue, 8% ARR drop, 73 days cash. (More than the ≥2 per 500 words floor.)
 - Opener drops the reader inside a scene with named time, named amount, named hour. No question, no "Did you know."
@@ -63,7 +63,7 @@ The rewrite holds the same argument structure (problem, three practices, close) 
 | Check | Before | After | Pubcraft cap |
 |---|---|---|---|
 | Tier-1 banned-word hits | 13 | 0 | 0 |
-| Em-dashes per 500 words | 8.6 | 1.6 | ≤1 (flex when load-bearing) |
+| Em-dashes per 500 words | 8.6 | 1.6 (one dash in 320 words) | ≤1 per ~500 words; one dash at most in a piece this short |
 | "Not X, but Y" / "It's not just X" structures | 3 | 0 | 0 |
 | Falsifiable specifics per 500 words | 0 | 12.5 | ≥2 |
 | Podcast-intro opener | Yes ("Did you know that…") | No (in-scene) | No |
@@ -72,4 +72,4 @@ The rewrite holds the same argument structure (problem, three practices, close) 
 
 The before-draft is what the model produces by default when the prompt is "write an article about cash flow." The fix is not a rewrite of the argument; the argument is identical in both versions. The fix is replacing abstract assertions with falsifiable specifics, replacing dressed-up cadence with declarative sentences, and opening with a scene rather than a question.
 
-For the underlying mechanisms (perplexity scoring, the 360Brew classifier, why em-dash overuse is the loudest 2026 AI-tell, why falsifiable specifics map directly onto Google's E-E-A-T "Experience" pillar), see `references/style-guide.md` § "Why these rules exist." For the five-point self-check that produced the diff table above, see `SKILL.md` PART 4.
+For the underlying mechanisms (perplexity scoring, the 360Brew classifier, why em-dash overuse is a reader-perception tell, why falsifiable specifics map directly onto Google's E-E-A-T "Experience" pillar), see `references/style-guide.md` § "Why these rules exist." For the six-point self-check that produced the diff table above, see `references/style-guide.md` § "Self-check before delivering."

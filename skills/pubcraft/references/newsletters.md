@@ -43,6 +43,7 @@ Apple Mail Privacy Protection has inflated reported opens; verified-open rates f
 ## AI content
 
 - **Substack** does not ban AI but deboosts obviously templated AI prose on Notes; pure-AI publications get fewer recommendations. Reader culture is *strongly* anti-AI in literary, essay, and journalism niches; in technology and finance niches, "I used AI to research X" is fine.
+  - **Pangram-based AI detection (from Jul 21, 2026).** Substack's help center ("How can I detect AI on Substack?") says readers can run "Scan for AI text" on posts and notes published on or after July 21, 2026, returning a Pangram estimate of human-written versus AI-assisted text. Per the help article as summarized in search results (direct page fetch was blocked, so not read in full; as of Dec 2026), creators can set an optional "How I make this" statement under publication Settings that readers see when they scan, can turn detection off per post, and can opt in to a "Label content" badge shown when Pangram rates text as fully AI-generated. Disclosure is optional, not mandated. Detection is a probability estimate and false flags are a documented complaint (trade press: TechCrunch Jul 22, 2026; NPR Aug 12, 2026), so write the process statement before publishing if AI touched the draft.
 - **Beehiiv** bundles an AI writer as a feature — explicitly pro-AI-assistance. No detection, no labeling.
 
 ## Compliance
@@ -50,7 +51,7 @@ Apple Mail Privacy Protection has inflated reported opens; verified-open rates f
 - **Financial newsletters:** SEC Investment Adviser rules can apply if you publish individualized advice. Standard disclosure: *"Not investment advice. For educational purposes only."* + FTC affiliate disclosure on any link.
 - **Medical/supplements:** *"Not medical advice. Consult your physician."* + *"These statements have not been evaluated by the FDA"* on any structure-function claim.
 - **Crypto:** FTC + state-level treatment of newsletter promos as endorsements. Disclose holdings, paid placements; *"This is not financial advice"* near-universal in the finance niche.
-- **EU AI Act (effective Aug 2, 2026):** EU readers must see a disclosure if AI-generated text appears realistic-human-authored and was not editorially reviewed.
+- **EU AI Act Article 50 (applies from Aug 2, 2026):** EU readers must see a label on AI-generated text published to inform the public on matters of public interest, unless it had human review or editorial control with a person holding editorial responsibility (spell-check or grammar fixes do not count). See `compliance.md` § "AI-content disclosure regimes."
 
 ## Hooks that work in 2026
 

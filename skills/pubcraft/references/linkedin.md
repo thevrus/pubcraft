@@ -18,6 +18,7 @@ LinkedIn's algorithm shifted materially in late 2025 and again with the March 20
 - "Link in first comment" — now also penalized.
 - Engagement bait ("Comment YES if you agree"; "Type 1 or 2"; vague "Thoughts?").
 - Generic AI-generated text patterns (LinkedIn runs its own classifier).
+- Posts members flag as AI slop. LinkedIn executive Hari Srinivasan posted on LinkedIn (undated on the page) that LinkedIn is ramping a member option to flag a post or comment that "seems like AI slop", plus new classifiers for AI slop and low-quality content, and that this "will reduce the amount of AI slop you might see in suggested content and content from outside your network." The 30 Jul 2026 launch date and the "Seems like AI slop" menu label come from trade press (TechCrunch, Jul 30, 2026), not confirmed on a LinkedIn newsroom or help page (as of Dec 2026). A reported "40% fewer views" figure is trade-press only and not used here.
 - Wall-of-text with no white space on mobile.
 
 ## Format and length

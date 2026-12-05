@@ -11,6 +11,8 @@ Two distinct concerns are conflated and need separating:
 
 Optimize for #2 and #1 takes care of itself.
 
+**Voice-sample override.** A user-supplied voice sample overrides the style defaults in this file (including the em-dash cap and sentence-length guidance), except the fabrication and specificity rules. See `references/article-pipeline.md` § Voice calibration.
+
 ## Banned words
 
 These words are statistical fingerprints of LLM output. Hard-avoid:
@@ -27,7 +29,7 @@ These words are statistical fingerprints of LLM output. Hard-avoid:
 
 **Tricolons (rule of three) in series.** "Fast, reliable, and affordable." Limit to one per article.
 
-**Em-dash overuse.** AI loves em-dashes. **Hard limit: one em-dash per ~500 words.** Default to commas, periods, semicolons.
+**Em-dash overuse.** Heavy em-dash use reads as machine-written to many readers. **Cap: one em-dash per ~500 words**, as a reader-perception and house-style rule (see "Why em-dash overuse is a model-conditional tell" below). Default to commas, periods, semicolons.
 
 **Mirror Q+A rhetoric.** "But what does this mean? It means…" — sparingly, fine; as a recurring opener, a tell.
 
@@ -73,6 +75,17 @@ Eight further patterns from the same WikiProject AI Cleanup source, each with st
 
 **Mid-paragraph bolded summaries.** "**Key insight:** the data carries the weight." LLMs bold a label mid-paragraph to manufacture emphasis humans rarely use this way. Trust the sentence; delete the label. (Formatting-level emphasis abuse — bold-header-colon lists, mechanical boldface — is covered in `output-formatting.md`.)
 
+**Late-2026 additions (per Wikipedia "Signs of AI writing", checked Dec 2026; the page text says "as of October 2026").** The page lists these among the most common signs:
+
+- **Hedging disclaimers about source availability and recommended usage.** The page tracks this pattern across several model eras. Treat any disclaimer about what sources exist or how the reader should use the text as a tell; either state the fact or cut the sentence (see knowledge-cutoff hedging above).
+- **Vague expressions of connection or association.** Instead of stating the relationship between two subjects, the text alludes to it: "in connection with," "connected with," "in association with," "associated with." Name the actual relationship (founded, funded, replaced, cites, contradicts).
+- **Undue emphasis on significance, legacy, and broader trends.** The page describes LLM writing as puffing up the importance of its subject: "stands as," "serves as," "is a testament to," "is a reminder," "a key turning point." State what happened and let the reader judge the weight.
+- **Vocabulary by model era.** The page lists these word clusters and says the eras are "not hard cutoffs." 2023 to mid-2024 (GPT-4): additionally, boasts, bolstered, crucial, delve, enduring, garner, intricate, interplay, key, landscape, meticulously, pivotal, underscore, tapestry, testament, vibrant. Mid-2024 to mid-2025 (GPT-4o): align with, enhance, fostering, highlighting, showcasing. Mid-2025 to mid-2026 (GPT-5): emphasizing, enhance, highlighting, showcasing. Mid-2026 onward (GPT-6): challenge, clearer, dependable, echoed, foster, leverage, matters, multifaceted, practical, prioritize, quietly, steady, universally. The page notes "delve" dropped off sharply in 2025, so a clean Tier 1 scan is no longer enough; check the newer clusters too, in clusters rather than in isolation.
+
+**"Clean but soulless."** A named failure mode: the text passes the banned-word scan and still has no opinion, no first-hand detail and uniform rhythm. Nothing is flagged, nothing is said. Fix by adding a stance, one detail only the writer would know, and varied sentence length, not by swapping more words.
+
+**Paragraph-opener variety.** If most paragraphs open with the same construction (a topic-sentence definition, a "When X,..." clause, a transition word), recut. Start some paragraphs mid-thought, with a number, a name, or the short answer.
+
 **Expanded filler library.** Cut on sight, in addition to the Tier 2 filler already listed: "in order to" (→ "to"), "due to the fact that" (→ "because"), "at this point in time" (→ "now"), "in the event that" (→ "if"), "has the ability to" (→ "can"), "a myriad of" / "a plethora of" (→ "many"), "pave the way for" (→ "enable"), "shed light on" (→ "explain"), "with respect to" / "in terms of" (→ "for" / "about"), "prior to" / "subsequent to" (→ "before" / "after").
 
 ## Pro-human signals to deliberately include
@@ -92,7 +105,7 @@ Run every draft through this six-point audit:
 
 1. Did I use any Tier 1 banned word? (Find/replace.)
 2. **Burstiness check.** Does each paragraph contain at least one sentence under 8 words *and* at least one over 25 words? If every sentence sits at 18–24 words, cadence is the AI tell regardless of vocabulary. Per 2026 GPTZero, Turnitin, and Originality.ai documentation, sentence-length variance is the fingerprint that survives longest across prompt rewrites; promoted from a "pro-human signal" to a mandatory check in v0.6.4.
-3. More than two em-dashes total per 500 words? (Replace most. Higher priority on Claude/Gemini drafts; lower priority on GPT-5.1 output.)
+3. More than one em-dash per ~500 words? (Replace the extras with commas, periods or semicolons. This is a reader-perception check, not a detection check.)
 4. Any "Not X, but Y" structure? (Rewrite.)
 5. At least two pieces of falsifiable detail per 500 words?
 6. Any sentence sound like podcast intro voice? (Cut it.)
@@ -115,14 +128,13 @@ What's the detection mechanism?
 
 ### Why em-dash overuse is a model-conditional tell
 
-Em-dashes are over-produced by some LLMs and not others. The pattern is real, but the rhetoric has aged. Calibrate per source model:
+Em-dash rate varies by model and by release, and it changes between releases, so no claim about which model uses them most stays true for long.
 
-- Training corpora (especially well-edited journalism and books) use them to vary clause structure. Models internalize "use em-dashes to sound polished."
-- **Claude (Anthropic) and Gemini still lean on them heavily.** A draft from either model frequently contains 3–10× the em-dash density of human prose at the same word count.
-- **GPT-5.1 suppresses em-dashes by default** in most contexts (OpenAI retuned post-2025 in response to the public mockery around the "ChatGPT hyphen"). So in a 2026 GPT-5.1 draft, em-dash density is a *fading* tell rather than a primary fingerprint.
+- Training corpora (especially well-edited journalism and books) use em-dashes to vary clause structure. Some models internalize "use em-dashes to sound polished"; vendors have retuned others to suppress them after public mockery of the "ChatGPT hyphen."
+- Wikipedia's "Signs of AI writing" now files em-dash overuse under historical indicators: its table of contents lists "Overuse of em dashes (2022–September 2026)" in the "Historical indicators" section (https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing, checked Dec 2026).
 - Detector weight is modest. Turnitin's published documentation treats punctuation as a minor contributor; stripping em-dashes from an AI draft moves the score by only a few points. The cost of overuse is mostly *reader perception*, not classifier flags.
 
-Practical rule: the one-per-500-words cap stays, but treat it as a Claude/Gemini-output check first. For GPT-5.1 output, em-dash density is the wrong signal to lead with; check vocabulary distribution and burstiness instead. Sources: *Rolling Stone* "ChatGPT hyphen" coverage (2025), Duey AI em-dash detection analysis (2026), Turnitin punctuation-weighting documentation.
+Conclusion: the one-per-500-words cap stays as a reader-perception and house-style rule, not as a detection signal. Lead audits with vocabulary, structure and specificity instead. Sources: *Rolling Stone* "ChatGPT hyphen" coverage (2025), Turnitin punctuation-weighting documentation, Wikipedia "Signs of AI writing" (above).
 
 ### Why "Not X, but Y" is the strongest structural fingerprint
 
@@ -161,7 +173,7 @@ Lead with a specific scenario, number, or contrarian claim instead.
 When flagging, name the mechanism plus the source:
 
 - **Style:** "Originality.ai / GPTZero perplexity scoring," "Reader pattern recognition," "Google's December 2025 'Who, How, Why' framework," "September 2025 Quality Rater Guidelines (page 124+ on AI content)."
-- **YMYL:** "September 2025 QRG, trust as dominant E-E-A-T pillar," "March 2026 core update (~72% of top-10 pages now display detailed author credentials)."
+- **YMYL:** "September 2025 QRG, trust as dominant E-E-A-T pillar," "March 2026 core update (author-credential pattern; see `seo-article.md`)."
 - **GEO:** "Princeton GEO study," "BrightEdge GEO benchmark," "Sedestral 2026 (ChatGPT referrals convert at ~14.2% vs. ~2.8% organic)."
 - **Algorithm-specific:** for LinkedIn, the 360Brew classifier; for X, the open-source Grok ranking weights at github.com/xai-org/x-algorithm; for YouTube, the May 21, 2025 mandatory AI disclosure rule and the July 15, 2025 inauthentic-content rule.
 

@@ -2,6 +2,21 @@
 
 Load this reference when drafting a long-form article, blog post, guide, comparison, how-to, or pillar page intended to rank in Google.
 
+## Google ranking updates in 2026
+
+Per the Google Search Status Dashboard (https://status.search.google.com/summary, checked Dec 2026). Start dates are as listed; end dates are start plus the duration the dashboard shows. No ranking effect is attributed here to any update except where a source is cited below.
+
+- March 2026 spam update: 24-25 Mar
+- March 2026 core update: 27 Mar-8 Apr
+- May 2026 core update: 21 May-2 Jun
+- June 2026 spam update: 24-26 Jun
+- August 2026 spam update: 18-21 Aug
+- September 2026 spam update: 24 Sep-8 Oct
+- November 2026 core update: 10-24 Nov
+- December 2026 core update: listed 24 Nov as "Information", no duration shown yet
+
+Google's generative-AI content guide (https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) asks publishers to manually fact-check and review all AI-generated content before publishing, including metadata that can appear in Search: title elements, meta descriptions, structured data and image alt text. It points to Search Quality Rater Guidelines sections 4.6.5 (scaled content abuse) and 4.6.6 (main content with little to no effort, originality or added value), and notes that rater guidelines are not a ranking guide.
+
 ## March 2026 core update — what to flag to the user
 
 The March 2026 core update was the most volatile since 2023 (3.2× the volatility of December 2025). Two patterns from that update should shape advice on any new article:
@@ -179,12 +194,13 @@ INP is the metric most sites currently fail; it requires JavaScript discipline. 
 
 `dateModified` freshness is a real citation lever — Perplexity weights it heavily (`geo.md` § "Per-model factor weights"), and AI engines down-weight stale time-sensitive pages. Operationalize it with a cadence rather than a one-off "update annually":
 
-- **YMYL / time-sensitive verticals** (health, finance, employment, regulations, anything with rates or rules): review quarterly. Re-stamp `dateModified` when you've *verified the data is still current*, even if no text changed — verification is a substantive review.
-- **Evergreen content** (durable how-tos, methodologies, definitional guides): review annually; refresh dated statistics and dead links; re-stamp when changes are real.
+- **YMYL / time-sensitive verticals** (health, finance, employment, regulations, anything with rates or rules): review quarterly. If the review changes nothing, update the visible "Last reviewed" date only; change `dateModified` only when the content changed.
+- **Evergreen content** (durable how-tos, methodologies, definitional guides): review annually; refresh dated statistics and dead links; change `dateModified` only when changes are real.
+- **The one rule.** Change `dateModified` only when the page content substantively changed (updated figures, a corrected claim, a new or rewritten section). A re-verification that changed nothing updates a visible "Last reviewed" date, not `dateModified`. Never change `datePublished`.
 - **Operational habit:** keep a simple list (URL, published date, next-review date) and audit it on the cadence. This is high-leverage GEO maintenance, not busywork.
 - **Updated evergreen pages get cited heavily.** A 2026 analysis found roughly 34% of ChatGPT-cited pages were first published two-plus years earlier but kept current — a well-maintained old page competes with new content (directional, single-source; treat as a reason to refresh rather than a hard target).
 
-Hard rule, repeated from the checklist: **never bump `datePublished` to fake freshness.** Google's May 2026 helpful-content guidance names this as a quality red flag. Refreshes use `dateModified` only.
+Hard rule, repeated from the checklist: **never bump `datePublished` to fake freshness.** Google's May 2026 helpful-content guidance names this as a quality red flag. Substantive refreshes change `dateModified` only, per the rule above.
 
 ## Localized versions (hreflang)
 
@@ -233,12 +249,12 @@ The decision is hard to reverse without redirect work, so commit to a structure 
 
 ## End-to-end production checklist
 
-Before delivering any article, every item must be checked.
+Before delivering an article, check every item that applies. An item that depends on material the author has not supplied (an expert quote, an original asset, lived-experience detail) is satisfied by a `[NEED: ...]` placeholder listed in the pre-publish TODO and reported as open, never by invented content. Site-level items (rendering, Search Console, deployed schema) are reported as "for the publisher, not checked."
 
 **Research phase**
 - [ ] Search intent verified against current SERP for the target query.
 - [ ] Information gain identified (what's new vs. top 10).
-- [ ] Minimum 4 Tier-1/Tier-2 sources identified with URLs.
+- [ ] Minimum 4 Tier-1/Tier-2 sources identified with URLs (YMYL; fewer is acceptable elsewhere if every claim is sourced).
 - [ ] All numbers verified against primary sources today.
 - [ ] Quote or sign-off from a credentialed source obtained (where possible).
 
@@ -291,12 +307,10 @@ Before delivering any article, every item must be checked.
 - [ ] BreadcrumbList schema — supplied as a code block.
 - [ ] Dataset schema if first-party data is reported — supplied as a code block.
 - [ ] Image guidance: WebP/AVIF, width/height set, descriptive alt text, lazy-load.
-- [ ] Internal links: 3–6 contextual, descriptive anchors.
+- [ ] Internal links: count per the length-scaled rule in "Internal linking" above, descriptive anchors.
 - [ ] External links: open in new tab, `rel="noopener"`.
 - [ ] No HowTo schema. FAQPage schema optional (no rich result since May 2026); FAQ content as headings still required where PAA warrants.
-- [ ] "Last updated" / "Last reviewed" dates set. **Do not bump `datePublished` without a substantive content update**; bumping the original publication date is named as a quality red flag in Google's May 2026 helpful-content guidance. Use `dateModified` for refreshes.
-- [ ] Server-rendered HTML (content visible without JavaScript execution).
-- [ ] Semantic HTML elements (`<article>`, `<main>`, `<nav>`, real `<button>`/`<label>`).
+- [ ] "Last updated" / "Last reviewed" dates set. `dateModified` changes only on substantive content change; an unchanged re-verification updates the visible "Last reviewed" date only. **Never change `datePublished`**; bumping the original publication date is named as a quality red flag in Google's May 2026 helpful-content guidance.
+- [ ] Server-rendered HTML (content visible without JavaScript execution). Rationale: `references/geo.md` § "Agentic experiences."
+- [ ] Semantic HTML elements (`<article>`, `<main>`, `<nav>`, real `<button>`/`<label>`). Rationale: `references/geo.md` § "Agentic experiences."
 - [ ] Property verified in Google Search Console.
-
-Rationale for the three items above: `references/geo.md` § "Agentic experiences."
