@@ -1,6 +1,6 @@
 ---
 name: pubcraft
-description: 'Use for public-facing content — articles, blog posts, SEO content, newsletters (Substack/Beehiiv/Ghost), Medium, Hacker News, YouTube long-form scripts, podcasts, short-video scripts (TikTok/Reels/Shorts), or posts for LinkedIn, X, Reddit, Product Hunt, Threads, Bluesky, Mastodon, Quora, Indie Hackers, Dev.to, Hashnode. Also for AI-search citation (AEO/GEO/LLMO) and AI-content disclosure (EU AI Act Article 50, California SB 942, YouTube AI toggle, C2PA, JUMBF stripping on cross-posts). Triggers: "write an article/blog post/guide", "write a [platform] post", "YouTube script", "podcast show notes", "TikTok/Reels/Shorts script", "Product Hunt launch copy", "create SEO content", "optimize for AI search", "add AI-disclosure / EU AI Act / SB 942 / C2PA labeling". Produces researched, E-E-A-T-compliant, platform-native content that ranks in Google, gets cited by AI assistants, survives spam/AI policies, and follows YMYL and anti-AI-slop rules. Do NOT use for internal docs, code comments, or chat answers.'
+description: 'Use to write, edit, tighten, rewrite or review public-facing content, including the user''s own draft: articles, blog posts, SEO content, newsletters (Substack/Beehiiv/Ghost), Medium, Hacker News, YouTube long-form scripts, podcasts, short-video scripts (TikTok/Reels/Shorts), or posts for LinkedIn, X, Reddit, Product Hunt, Threads, Bluesky, Mastodon, Quora, Indie Hackers, Dev.to, Hashnode. Also for AI-search citation (AEO/GEO/LLMO) and AI-content disclosure (EU AI Act Article 50, California SB 942, YouTube AI toggle, C2PA, JUMBF stripping on cross-posts). Triggers: "write an article/blog post/guide", "write a [platform] post", "tighten/edit/fix my draft post", "make this sound less AI", "YouTube script", "podcast show notes", "TikTok/Reels/Shorts script", "Product Hunt launch copy", "create SEO content", "optimize for AI search", "add AI-disclosure / EU AI Act / SB 942 / C2PA labeling". Applies research, E-E-A-T, YMYL and anti-AI-slop rules. Do NOT use for internal docs, code comments, or chat answers.'
 ---
 
 # Pubcraft
@@ -17,6 +17,7 @@ Use it when:
 - The user asks for a newsletter (Substack, Beehiiv or Ghost) issue, Medium essay, Hacker News submission, or developer-publication post (Dev.to, Hashnode).
 - The user asks for a YouTube, podcast or short-video script (TikTok, Instagram Reels, YouTube Shorts).
 - The user asks for a Product Hunt launch copy package.
+- The user asks to edit, tighten, restore, refresh or review a draft meant for publication, including a single paragraph of it.
 - The user asks how to be cited by AI assistants (GEO/AEO/LLMO), or how to label AI-assisted content.
 - The content will be indexed by Google, ranked by an algorithmic feed, or read publicly.
 

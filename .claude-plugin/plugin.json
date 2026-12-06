@@ -1,0 +1,8 @@
+{
+  "name": "pubcraft",
+  "version": "0.9.0",
+  "description": "Researched, E-E-A-T-compliant content writer for articles, newsletters, Medium, Hacker News, short-video scripts and platform-native social posts, with anti-AI-slop style enforcement, YMYL compliance and AI-disclosure rules.",
+  "author": { "name": "thevrus" },
+  "homepage": "https://github.com/thevrus/pubcraft",
+  "license": "MIT"
+}

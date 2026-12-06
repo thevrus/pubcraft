@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Linter wired into the skill.** `references/style-guide.md` § "Self-check before delivering" says how to run it (absolute path inside the skill folder, stdin for inline pieces), how to read errors and warnings, and its limits: placeholders are errors by design and are never deleted to pass; flagged words in quotations, titles and voice samples stay; a low specifics count is never fixed with an invented detail; one re-run, then stop; point edits lint only the changed passage. `article-pipeline.md` stages 7 and 9 and `SKILL.md` Parts 4 and 7 point to it. Reviewed before merge by a context-free reviewer.
 - `tests/` (unittest) and `.github/workflows/test.yml` (Python 3.9 on Ubuntu 24.04, 3.14 on ubuntu-latest).
 
+- **`claude plugin eval` suite** (`evals/<case>/`, five cases: comparison, point edit, medical brief, medical draft after answers, voice match), a minimal `.claude-plugin/plugin.json`, and `.github/workflows/evals.yml` (manual dispatch only; model and cost-cap inputs). `evals/evals.json` is kept for skill-creator. See `evals/README.md` for the grader map and what is not machine-graded.
+
+### Changed
+- **Skill description now triggers on editing a user's draft** ("tighten/edit/fix my draft post", "make this sound less AI"). The point-edit eval showed the skill fired in 0 of 3 runs on "tighten the intro"; after the change, 3 of 3, all graders passing (Sonnet, 2026-12-06). "When to use" gains the matching bullet.
+
 ## [0.9.0] — 2026-12-04
 
 ### Added

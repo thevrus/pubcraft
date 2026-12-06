@@ -1,0 +1,59 @@
+name: evals
+
+# Manual only. Every run is real model calls on your API key; see evals/README.md for cost.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model for the agent under test (haiku, sonnet, opus or a full model ID)
+        default: sonnet
+        type: string
+      max_cost_usd:
+        description: Cost ceiling in USD (list-price estimate; the run stops starting new work once hit)
+        default: "10"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      # --scaffold seeds fixture files (suite is ours); --allow-tools grants what the cases
+      # need beyond the read-only set. Granting Bash is not needed, so no sandbox is required.
+      - name: Run plugin evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EVAL_MODEL: ${{ inputs.model }}
+          EVAL_MAX_COST: ${{ inputs.max_cost_usd }}
+        run: |
+          claude plugin eval . \
+            --trust-plugin \
+            --scaffold \
+            --allow-tools Write WebSearch WebFetch \
+            --json results.json \
+            --threshold 0.8 \
+            --model "$EVAL_MODEL" \
+            --max-cost-usd "$EVAL_MAX_COST" \
+            --no-publish
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results-${{ inputs.model }}
+          path: |
+            results.json
+            evals/results/**/report.html
+          if-no-files-found: warn
