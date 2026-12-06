@@ -1,0 +1,402 @@
+{
+  "_attribution": "Contrast-formula regexes adapted from https://github.com/tbhb/vale-ai-tells (MIT), styles/ai-tells/ContrastiveFormulas.yml and ContrastiveNegation.yml (stacked form only). Word lists come from skills/pubcraft/references/style-guide.md.",
+  "rules": {
+    "banned-tier1": {
+      "severity": "error",
+      "message": "banned AI-tell word: replace with a plain word",
+      "patterns": [
+        "\\b(?:delv(?:e|es|ed|ing))\\b",
+        "\\b(?:tapestr(?:y|ies))\\b",
+        "\\b(?:pivotal(?:ly)?)\\b",
+        "\\b(?:elucidat(?:e|es|ed|ing))\\b",
+        "\\b(?:embark(?:s|ed|ing)?)\\b",
+        "\\b(?:illuminat(?:e|es|ed|ing))\\b",
+        "\\b(?:unveil(?:s|ed|ing)?)\\b",
+        "\\b(?:intricate(?:ly)?|intricac(?:y|ies))\\b",
+        "\\b(?:multifaceted)\\b",
+        "\\b(?:cutting[- ]edge)\\b",
+        "\\b(?:game[- ]changers?)\\b",
+        "\\b(?:ever[- ]evolving)\\b"
+      ]
+    },
+    "banned-metaphor": {
+      "severity": "warn",
+      "message": "AI-tell word: fine if literal (a file underscore, a horse harness, robust standard errors); if figurative, say the plain thing",
+      "patterns": [
+        "\\b(?:navigat(?:e|es|ed|ing))\\b",
+        "\\b(?:landscapes?)\\b",
+        "\\b(?:ecosystems?)\\b",
+        "\\b(?:realms?)\\b",
+        "\\b(?:testaments?)\\b",
+        "\\b(?:underscor(?:e|es|ed|ing))\\b",
+        "\\b(?:harness(?:es|ed|ing)?)\\b",
+        "\\b(?:robust(?:ly|ness)?)\\b"
+      ]
+    },
+    "banned-tier2": {
+      "severity": "warn",
+      "message": "moderate AI tell: cut it or rewrite plainly",
+      "patterns": [
+        [
+          "\\b(?:leverag(?:e|es|ed|ing))\\b",
+          "use a plain verb such as 'use'"
+        ],
+        [
+          "\\b(?:seamless(?:ly)?)\\b",
+          "cut it or say what actually works"
+        ],
+        [
+          "\\b(?:comprehensive(?:ly)?)\\b",
+          "say what is covered instead"
+        ],
+        [
+          "\\b(?:crucial(?:ly)?)\\b",
+          "cut it or give the reason it matters"
+        ],
+        [
+          "\\b(?:a|the)\\s+key\\s+(?:consideration|factor|takeaway|insight|aspect|component|role|element|point)s?\\b",
+          "name the thing directly"
+        ],
+        [
+          "\\bessential\\s+to\\s+(?:note|understand|remember)\\b",
+          "cut the lead-in and state the point"
+        ],
+        [
+          "\\b(?:indeed)\\b",
+          "cut it"
+        ],
+        [
+          "\\b(?:in essence)\\b",
+          "cut it"
+        ],
+        [
+          "\\b(?:in conclusion)\\b",
+          "cut it; end on a new point or stop"
+        ],
+        [
+          "\\bultimately,|(?:^|(?<=[.!?]\\s))ultimately\\b",
+          "cut it or use a real connective"
+        ],
+        [
+          "\\bit(?:['’]s| is)\\s+important\\s+to\\s+note\\b",
+          "state the point without the lead-in"
+        ],
+        [
+          "\\bit(?:['’]s| is)\\s+worth\\s+noting\\b",
+          "state the point without the lead-in"
+        ],
+        [
+          "\\bit goes without saying\\b",
+          "if it goes without saying, don't say it"
+        ],
+        [
+          "\\bwhen it comes to\\b",
+          "use 'for' or 'with'"
+        ],
+        [
+          "\\bin today['’]s\\s+(?:[\\w-]+\\s+){1,3}?world\\b",
+          "cut the scene-setting opener"
+        ],
+        [
+          "\\bin the world of\\b",
+          "cut it"
+        ],
+        [
+          "\\bin the realm of\\b",
+          "cut it"
+        ]
+      ]
+    },
+    "contrast-formula": {
+      "severity": "error",
+      "message": "'not X, it's Y' formula: rewrite: state the positive claim directly",
+      "patterns": [
+        "\\b(?:(?:it|this|that)(?:['’]s|\\s+is)\\s+not|(?:it|this|that)\\s+isn['’]t|(?:they|these|those)(?:['’]re|\\s+are)\\s+not|(?:they|these|those)\\s+aren['’]t)\\s+(?:really\\s+)?(?:just|merely|simply|only|purely|solely|entirely|about)\\s+(?:about\\s+)?[^;,—–:.!?]{1,80}?[;,—–:]\\s*(?:(?:it|this|that)['’]?s|(?:it|this|that)\\s+is|they['’]re|they\\s+are)\\b",
+        "\\b(?:(?:it|this|that)(?:['’]s|\\s+is)\\s+not|(?:it|this|that)\\s+isn['’]t|(?:they|these|those)(?:['’]re|\\s+are)\\s+not|(?:they|these|those)\\s+aren['’]t)\\s+(?:really\\s+)?(?:just|merely|simply|only|purely|solely|entirely|about)\\s+(?:about\\s+)?[^.!?]{1,80}?\\.\\s+(?:(?:it|this|that)['’]?s|(?:it|this|that)\\s+is|they['’]re|they\\s+are)\\b",
+        "\\bnot\\s+(?:just|merely|simply|only|about)\\b[^;,—–:.!?]{1,80}?[;,—–:]\\s*(?:(?:it|this|that)['’]?s|(?:it|this|that)\\s+is|they['’]re|they\\s+are)\\b"
+      ],
+      "dedupe_overlap": true
+    },
+    "contrast-generic": {
+      "severity": "warn",
+      "message": "possible 'not X, but Y' contrast: if it sets up a strawman, state the positive claim directly; ignore ordinary negation",
+      "patterns": [
+        "\\b(?:(?:it|this|that)(?:['’]s|\\s+is)\\s+not|(?:it|this|that)\\s+isn['’]t|(?:they|these|those)(?:['’]re|\\s+are)\\s+not|(?:they|these|those)\\s+aren['’]t)\\s+(?:(?:just|merely|simply|only|purely|solely|entirely|really)\\s+)*(?:about\\s+)?[^;,—–:.!?]{1,80}?[;,—–:]\\s*(?:(?:it|this|that)['’]?s|(?:it|this|that)\\s+is|they['’]re|they\\s+are)\\b",
+        "\\b(?:(?:it|this|that)(?:['’]s|\\s+is)\\s+not|(?:it|this|that)\\s+isn['’]t|(?:they|these|those)(?:['’]re|\\s+are)\\s+not|(?:they|these|those)\\s+aren['’]t)\\s+(?:(?:just|merely|simply|only|purely|solely|entirely|really)\\s+)*(?:about\\s+)?[^.!?]{1,80}?\\.\\s+(?:(?:it|this|that)['’]?s|(?:it|this|that)\\s+is|they['’]re|they\\s+are)\\b",
+        "\\bnot (?:just |only |merely |simply )?[^.!?;]{1,60}?[,;—–:]\\s*(?:but(?!\\s+also\\b)|it['’]?s|it is|this is|they['’]?re)\\b"
+      ],
+      "dedupe_overlap": true,
+      "suppressed_by": [
+        "contrast-formula"
+      ]
+    },
+    "not-only-but-also": {
+      "severity": "warn",
+      "message": "'not only ... but also': rewrite as one plain claim or two sentences",
+      "patterns": [
+        "\\bnot only\\b[^.!?]{1,200}?\\bbut also\\b"
+      ]
+    },
+    "stacked-negation": {
+      "severity": "warn",
+      "message": "stacked 'no X, no Y': write the real clause",
+      "patterns": [
+        "\\bno\\s+(?!longer\\b|sooner\\b)\\w+(?:\\s+\\w+){0,3}?\\s*[,;.]\\s*no\\s+(?!longer\\b|sooner\\b)\\w+"
+      ]
+    },
+    "placeholder": {
+      "severity": "error",
+      "message": "open placeholder: draft is not publication-ready",
+      "ignorecase": false,
+      "patterns": [
+        "\\[NEED:[^\\]]*\\]",
+        "\\[COMPLIANCE TBD[^\\]]*\\]",
+        "(?<![\\w\\[])TK(?![\\w])",
+        "\\[TODO\\b[^\\]]*\\]|\\bTODO\\b(?=[ \\t]*[:\\]\\)])|^[ \\t]*TODO\\b"
+      ]
+    },
+    "chatbot-artifact": {
+      "severity": "error",
+      "message": "chatbot artifact: delete it",
+      "patterns": [
+        "\\bCertainly!",
+        "\\bGreat question\\b",
+        "\\bI hope this helps\\b",
+        "\\bLet me know if you['’]d like\\b",
+        "\\bHere is a comprehensive\\b",
+        "\\bAs of my last (?:training|knowledge)\\b",
+        "\\bAs an AI\\b",
+        "\\bbased on (?:the )?available information\\b"
+      ]
+    },
+    "filler": {
+      "severity": "warn",
+      "message": "filler or signposting: cut it",
+      "patterns": [
+        [
+          "\\blet['’]s (?:dive in(?:to)?|explore|break this down)\\b",
+          "lead with the content"
+        ],
+        [
+          "\\bhere['’]s what you need to know\\b",
+          "lead with the content"
+        ],
+        [
+          "\\bnow let['’]s look at\\b",
+          "lead with the content"
+        ],
+        [
+          "\\bwithout further ado\\b",
+          "cut it"
+        ],
+        [
+          "\\bin order to\\b",
+          "use 'to'"
+        ],
+        [
+          "\\bdue to the fact that\\b",
+          "use 'because'"
+        ],
+        [
+          "\\bat this point in time\\b",
+          "use 'now'"
+        ],
+        [
+          "\\bin the event that\\b",
+          "use 'if'"
+        ],
+        [
+          "\\bhas the ability to\\b",
+          "use 'can'"
+        ],
+        [
+          "\\ba (?:myriad|plethora) of\\b",
+          "use 'many'"
+        ],
+        [
+          "\\bpav(?:e|es|ed|ing) the way\\b",
+          "use 'enable'"
+        ],
+        [
+          "\\bshed(?:s|ding)? light on\\b",
+          "use 'explain'"
+        ],
+        [
+          "\\bat its core\\b",
+          "state the point directly"
+        ],
+        [
+          "\\bin reality\\b",
+          "state the point directly"
+        ],
+        [
+          "\\bthe real question is\\b",
+          "state the point directly"
+        ],
+        [
+          "\\bwhat really matters is\\b",
+          "state the point directly"
+        ],
+        [
+          "\\bfundamentally\\b",
+          "cut it"
+        ],
+        [
+          "\\bwhether you['’]re\\b[^.!?]{1,100}?\\bor\\b",
+          "address the specific reader"
+        ],
+        [
+          "\\bpicture this\\b",
+          "cut the podcast-intro hook"
+        ],
+        [
+          "\\bimagine a world\\b",
+          "cut the podcast-intro hook"
+        ]
+      ]
+    },
+    "copula-avoidance": {
+      "severity": "warn",
+      "message": "copula avoidance: use plain 'is' or 'are'",
+      "patterns": [
+        "\\bserv(?:e|es|ed|ing) as\\b",
+        "\\bstand(?:s|ing)? as\\b",
+        "\\bstood as\\b",
+        "\\bfunction(?:s|ed|ing)? as\\b",
+        "\\b(?:is|are|was|were) a testament to\\b",
+        "\\b(?:is|are|was|were) a reminder\\b"
+      ]
+    },
+    "promo-language": {
+      "severity": "warn",
+      "message": "promotional language: state the falsifiable fact instead",
+      "patterns": [
+        "\\bnestled\\b",
+        "\\bin the heart of\\b",
+        "\\bboasts?\\s+an?\\b",
+        "\\bvibrant\\b",
+        "\\bbreathtaking(?:ly)?\\b",
+        "\\bmust[- ]visit\\b",
+        "\\brenowned\\b",
+        "\\bstunning(?:ly)?\\b",
+        "\\bgroundbreaking\\b"
+      ]
+    }
+  },
+  "transition": {
+    "severity": "warn",
+    "words": [
+      "furthermore",
+      "moreover",
+      "additionally"
+    ],
+    "window_words": 200,
+    "message": "transition cluster: keep one, cut the rest or restructure"
+  },
+  "em_dash": {
+    "severity": "error",
+    "per_words": 500,
+    "min_allowed": 1,
+    "patterns": [
+      "—",
+      "(?<=\\s)–(?=\\s)",
+      "(?<=\\s)--(?=\\s)"
+    ]
+  },
+  "burstiness": {
+    "severity": "warn",
+    "min_sentences_per_paragraph": 3,
+    "short_lt": 8,
+    "long_gt": 25,
+    "doc_min_sentences": 10,
+    "doc_cv_lt": 0.35,
+    "abbreviations": [
+      "e.g.",
+      "i.e.",
+      "mr.",
+      "mrs.",
+      "ms.",
+      "dr.",
+      "prof.",
+      "sr.",
+      "jr.",
+      "st.",
+      "vs.",
+      "etc.",
+      "u.s.",
+      "u.k.",
+      "a.m.",
+      "p.m.",
+      "inc.",
+      "ltd.",
+      "co.",
+      "approx.",
+      "fig.",
+      "no.",
+      "vol.",
+      "cf.",
+      "ph.d.",
+      "al."
+    ]
+  },
+  "specifics": {
+    "severity": "warn",
+    "per_words": 500,
+    "required_per_block": 2,
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  },
+  "invisible": {
+    "severity": "error",
+    "message": "invisible character: delete it",
+    "chars": [
+      "200B",
+      "200C",
+      "2060",
+      "00AD"
+    ],
+    "ranges": [
+      [
+        "202A",
+        "202E"
+      ],
+      [
+        "2066",
+        "2069"
+      ],
+      [
+        "E0000",
+        "E007F"
+      ]
+    ],
+    "bom": "FEFF"
+  },
+  "exotic_space": {
+    "severity": "warn",
+    "message": "exotic space: replace with a plain space",
+    "chars": [
+      "00A0",
+      "202F",
+      "2009",
+      "200A",
+      "3000"
+    ]
+  },
+  "messages": {
+    "em-dash": "em-dash cap exceeded: replace extras with commas, periods or semicolons",
+    "burstiness": "flat cadence: add a sentence under 8 words and one over 25",
+    "burstiness-doc": "sentence lengths too uniform: vary cadence",
+    "specifics": "few falsifiable details (heuristic): add names, dates, numbers"
+  }
+}
