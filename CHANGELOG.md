@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **`scripts/lint.py`** (stdlib Python 3.9+, rules in `scripts/rules.json`): deterministic checks for the style-guide self-audit. Errors: Tier 1 banned words, "not just X, it's Y" formulas, em-dashes over ~1 per 500 words, open `[NEED: ...]` / `[COMPLIANCE TBD]` / `TK` / `TODO:` placeholders, chatbot artifacts, invisible Unicode. Warnings: Tier 2 phrases, literal-sense tell words, transition clusters, generic "not X, but Y", stacked negation, filler, copula avoidance, promotional language, per-paragraph and document burstiness, falsifiable-specifics density, exotic spaces. Masks frontmatter, code, URLs, link targets and HTML. `--json`, `--skip` (for the voice-sample override), `--strict`; exit 0/1/2. Contrast regexes adapted from tbhb/vale-ai-tells (MIT). Not yet wired into `SKILL.md`.
-- `tests/` (unittest) and `.github/workflows/test.yml` (Python 3.9 and 3.12).
+- `tests/` (unittest) and `.github/workflows/test.yml` (Python 3.9 on Ubuntu 24.04, 3.14 on ubuntu-latest).
 
 ## [0.9.0] — 2026-12-04
 
