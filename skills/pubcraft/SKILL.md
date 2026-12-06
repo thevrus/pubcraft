@@ -31,6 +31,8 @@ Two files do most of the work:
 - **`references/article-pipeline.md`** is the order of work for any article. Load it for every article task and follow it stage by stage.
 - **`references/style-guide.md`** is the anti-AI-slop ruleset. Load it before drafting anything, article or social.
 
+`scripts/lint.py` checks a draft against the countable parts of the style guide (Python 3.9+, no installs). Call it by its absolute path inside this skill's folder, not relative to the working directory. How to run it and read its output is in `references/style-guide.md` § "Self-check before delivering."
+
 `references/output-formatting.md` holds report templates. Load it for audits, reviews, briefs and schema code blocks. Do not load it to write an article: an article is prose for a reader, not a report.
 
 ---
@@ -154,7 +156,7 @@ The full ruleset is `references/style-guide.md`. Load it before drafting. In bri
 
 - **Banned vocabulary and structures.** The Tier 1 word list, "Not X, but Y," tricolons in series, symmetrical wrap-up conclusions.
 - **Required signals.** Sentence-length variance, falsifiable specifics (names, places, dates, numbers), first- and second-person voice, a position taken, "I don't know" where true.
-- **The self-check** in the style guide runs on every draft before delivery.
+- **The self-check** in the style guide runs on every draft before delivery. Run `scripts/lint.py` for its countable parts when you can run code; never delete a placeholder or invent a detail to make it pass.
 - **A user's voice sample overrides the style defaults**, never the fabrication and specificity rules.
 - **Clean is not the goal.** Text with no flagged words that has no opinion, no first-hand detail and one rhythm still fails.
 
@@ -230,7 +232,7 @@ Follow `references/article-pipeline.md` in order: diagnose the job, brief and ch
 
 1. Confirm what is missing (platform, audience, goal, tone) in one consolidated question.
 2. Follow the platform file exactly: character counts, format, hook patterns, banned moves.
-3. Run the style-guide self-check.
+3. Run the style-guide self-check, including `scripts/lint.py` (pipe the post to it with `-`) when you can run code.
 4. Deliver inline. For Product Hunt, deliver the full package as one structured response.
 5. No References section, but every factual claim must still be true and checked.
 

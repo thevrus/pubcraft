@@ -166,7 +166,9 @@
         "\\bHere is a comprehensive\\b",
         "\\bAs of my last (?:training|knowledge)\\b",
         "\\bAs an AI\\b",
-        "\\bbased on (?:the )?available information\\b"
+        "\\bbased on (?:the )?available information\\b",
+        "(?:^|(?<=[.!?]\\s))(?:Sure|Absolutely|Of course)!",
+        "\\bhere(?:'s| is) (?:the|your) (?:revised |updated |final )?(?:draft|article|post|rewrite|version)\\b"
       ]
     },
     "filler": {

@@ -101,6 +101,18 @@ Eight further patterns from the same WikiProject AI Cleanup source, each with st
 
 ## Self-check before delivering
 
+**Run the linter first when you can run code.** Save the draft to a file and run `python3 <skill-dir>/scripts/lint.py <file>`, where `<skill-dir>` is the absolute path of the folder you loaded `SKILL.md` from. The working directory is usually the user's project, so a bare `scripts/lint.py` will not resolve. Pass `-` instead of a file to read stdin, and `--json` for structured output. It counts what a model miscounts by eye: Tier 1 words, em-dashes per 500 words, "Not X, it's Y" formulas, sentence-length spread per paragraph, specifics per 500 words, open placeholders, chatbot artifacts and invisible Unicode. It needs only Python 3.9+.
+
+- **Errors:** fix each one, with two exceptions. Open placeholders (`[NEED: ...]`, `[COMPLIANCE TBD]`, `TK`, `TODO:`) are errors by design so a draft cannot pass as finished; never delete one to get a clean run, list it in the pre-publish TODO. A flagged word inside a quotation, title, proper name or the user's voice sample stays as written; note it and move on.
+- **Warnings:** judgment calls. A literal "navigate," a "not X, but Y" that is ordinary negation, a short paragraph flagged for flat cadence. Fix the real ones; leave the rest.
+- **Never fix a count by faking it.** A low specifics count is fixed with a real detail from research or a `[NEED: ...]` placeholder, never an invented one. Flat cadence is fixed by rewriting, not by splitting sentences at random.
+- **One re-run.** Fix, run once more, stop. Zero warnings is not the goal; warnings you judged fine are reported, not edited away.
+- **Voice sample in play:** add `--skip em-dash,burstiness` (the sample overrides those two defaults).
+- **Point edits and restores:** lint only the passage you changed (pipe it with `-`). Never act on or report findings in the author's untouched prose. For a point edit, the report is one line at most.
+- Report the result (errors and warnings by rule, and any rule skipped and why) in the delivery notes. If the linter could not run, say the self-check was done by hand.
+
+The linter counts points 1 to 5 below. Its specifics count is a proxy (numbers and proper nouns), so a passing count does not prove point 5. Point 6, the adversarial read and the "clean but soulless" check still need a reader.
+
 Run every draft through this six-point audit:
 
 1. Did I use any Tier 1 banned word? (Find/replace.)

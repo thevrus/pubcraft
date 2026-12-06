@@ -163,6 +163,10 @@ class RuleTests(unittest.TestCase):
         res = check("It's not just a tool, it's a movement.")
         self.assertNotIn("contrast-generic", rule_ids(res))
 
+    def test_chatbot_openers(self):
+        self.assertIn("chatbot-artifact", rule_ids(check("Sure! Here is the draft.")))
+        self.assertNotIn("chatbot-artifact", rule_ids(check("I am sure the draft is ready.")))
+
     def test_placeholders(self):
         res = check("Fill [NEED: a source] and [COMPLIANCE TBD legal] and TK and TODO: later.")
         self.assertEqual(rule_ids(res).count("placeholder"), 4)

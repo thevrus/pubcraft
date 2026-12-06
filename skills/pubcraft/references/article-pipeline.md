@@ -171,7 +171,7 @@ Run these in order. Each pass has one job.
 
 1. **Structure.** Does each section answer its heading in its opening lines? Is anything in the wrong place, repeated, or there only for length? Are sections suspiciously equal in length?
 2. **Cut.** Remove throat-clearing, restatement, hedges stacked on hedges, and any sentence the reader would not miss.
-3. **De-slop.** Run the six-point self-check in `references/style-guide.md`, then ask the adversarial question: *what in this still reads as machine-written?* Fix what you find. Then check the opposite failure: text with no flagged words that still has no opinion, no first-hand detail and one rhythm is not fixed, it is sterile.
+3. **De-slop.** Run `scripts/lint.py` on the draft when you can run code (on the file, or on stdin for an inline piece) and the six-point self-check in `references/style-guide.md` (§ "Self-check before delivering" says how to read the linter's output), then ask the adversarial question: *what in this still reads as machine-written?* Fix what you find. Then check the opposite failure: text with no flagged words that still has no opinion, no first-hand detail and one rhythm is not fixed, it is sterile.
 4. **Meaning preservation.** Compare the edited text with the pre-edit draft. Every fact, name, number, date, quote, link and ranking must survive unchanged. A lost or altered claim is an error, not a style choice. Quotations, titles and proper names are never "improved."
 5. **Leave-it-alone test.** For Restore and Point-edit jobs, revert any change that made the text different but not better.
 
@@ -200,7 +200,7 @@ Two things, kept separate.
 - **Claims and sources.** Each numeric or third-party claim, its URL, and verified / not verified.
 - **Title, meta description, slug.** Two or three title options with character counts. Count characters with a tool where one is available and show the count; do not estimate.
 - **Schema, images, internal links** per `references/seo-article.md`. Suggest internal links as a list of anchor, target and the sentence the anchor already appears in. Never rewrite a sentence to force an anchor.
-- **Review status.** Fresh-reader review run or not; expert and compliance review still required for regulated topics.
+- **Review status.** Linter result (errors and warnings by rule, or "not run"; name any rule skipped and why, e.g. a voice sample overrode the em-dash cap); fresh-reader review run or not; expert and compliance review still required for regulated topics.
 - **Measurement plan.** The three lines from stage 10.
 
 Finish with the production checklist in `references/seo-article.md` § "End-to-end production checklist."
