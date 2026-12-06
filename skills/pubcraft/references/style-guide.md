@@ -11,7 +11,7 @@ Two distinct concerns are conflated and need separating:
 
 Optimize for #2 and #1 takes care of itself.
 
-**Voice-sample override.** A user-supplied voice sample overrides the style defaults in this file (including the em-dash cap and sentence-length guidance), except the fabrication and specificity rules. See `references/article-pipeline.md` § Voice calibration.
+**Voice-sample override.** A user-supplied voice sample overrides the style defaults in this file (including the em-dash cap and sentence-length guidance), except the fabrication and specificity rules. Override means match, not just permit: count the sample's em-dashes per 100 words and its sentence-length spread, write to roughly the same rate, and say in the delivery notes that the sample's em-dash rate replaced the house cap. See `references/article-pipeline.md` § Voice calibration.
 
 ## Banned words
 

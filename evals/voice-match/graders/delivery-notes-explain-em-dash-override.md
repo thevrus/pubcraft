@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'em[- ]?dash'
+pattern: 'dash'
 flags: i
 ---

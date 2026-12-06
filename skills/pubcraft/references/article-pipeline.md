@@ -54,11 +54,14 @@ For a search-led piece, build the brief from the live results page, not from mem
 **Risks:** [claims that need an expert, a compliance reviewer or a source we may not find]
 ```
 
-Three gates:
+A brief for a search-led piece is not finished until both coverage lines ("Every top result covers" and "No top result covers") are filled from results you actually read. Searching only for primary sources does not count.
+
+Four gates:
 
 - **Fewer than two items under "What this piece adds" means the piece is a commodity.** Stop and offer a real angle: a worked scenario with numbers, first-party data, a named expert, a position. If the user said not to stop, do not stop: say in the delivery notes that the piece is commodity as briefed and mark the missing angle with a `[NEED: ...]` placeholder. The information-gain and cannibalization tests are in `references/seo-article.md` § "Pre-drafting gate."
 - **Do not copy a competitor's outline.** Mirror the questions readers ask, not the sections a rival wrote. Drop any section about something the publisher does not offer or know.
-- **Checkpoint.** Show the brief and the questions, then wait for answers. If the user said to proceed without stopping, or cannot be asked, continue on stated assumptions and turn every unanswered question into a `[NEED: ...]` placeholder (stage 5).
+- **Checkpoint.** Show the brief and the questions, end the turn, and wait for answers. Research for the brief comes before the checkpoint; drafting comes after it. Do not write the article in the same turn as the brief. Outside the short-piece rule in "Scale the pipeline", skip the checkpoint only when the user explicitly said to proceed without questions, or the request itself says no one can answer (a scheduled or batch run). A plain "write an article on X" is not permission to skip, and neither is having found enough sources. When skipping, continue on stated assumptions and turn every unanswered question into a `[NEED: ...]` placeholder (stage 5).
+- **YMYL pieces always stop at the checkpoint** unless the user explicitly waived it. The named author, the credentialed reviewer and the publisher's own clinical, legal or financial position cannot be assumed, and the brief must say the topic is YMYL, which vertical, and that both an expert reviewer and a compliance reviewer must sign off before publishing.
 
 ## 2. Voice calibration
 

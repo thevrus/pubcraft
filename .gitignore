@@ -10,3 +10,6 @@ dist/*
 
 # plugin eval output
 evals/results/
+# Session files claude plugin eval writes next to a case that uses history_file
+evals/*/*-*-*-*-*.jsonl
+evals/*/*-*-*-*-*/

@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`claude plugin eval` suite** (`evals/<case>/`, five cases: comparison, point edit, medical brief, medical draft after answers, voice match), a minimal `.claude-plugin/plugin.json`, and `.github/workflows/evals.yml` (manual dispatch only; model and cost-cap inputs). `evals/evals.json` is kept for skill-creator. See `evals/README.md` for the grader map and what is not machine-graded.
 
 ### Changed
+- Article checkpoint is stricter: end the turn after the brief; skip only on an explicit user waiver or a request no one can answer. YMYL briefs always stop and name both the expert and the compliance reviewer. Found by the `medical-brief-stops` eval, which drafted without stopping in 2 of 2 runs before the fix and stopped in 3 of 3 after.
+- SKILL.md now states the one placeholder format (`[NEED: fact|stat|quote|story - ...]`, plus `[COMPLIANCE TBD: ...]`) for every format, not only articles. Short posts were inventing `[NUMBER]`-style brackets the linter does not flag.
+- A voice sample's em-dash rate is now matched, not just permitted, and the delivery notes say so.
+- Eval graders: loosened where correct output used different wording, tightened where the first loosening let bad output through (Opus review). `has-claim-source-list` is now an LLM grader on the reply, since notes never go inside the article.
 - **AI-traffic measurement** (`references/geo.md` § "Measurement"): match AI engines on `utm_source` as well as referrer; ChatGPT visits arrive tagged `utm_source=chatgpt.com` with almost no referrer.
 - **Alternatives pages** (`references/seo-article.md`): length entry, and "Which page type first" (alternatives before vs. and persona pages unless demand data says otherwise).
 - **Skill description now triggers on editing a user's draft** ("tighten/edit/fix my draft post", "make this sound less AI"). The point-edit eval showed the skill fired in 0 of 3 runs on "tighten the intro"; after the change, 3 of 3, all graders passing (Sonnet, 2026-12-06). "When to use" gains the matching bullet.

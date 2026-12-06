@@ -221,7 +221,7 @@ Rules for every task:
 
 1. **Load the right references** per Part 6.
 2. **Research with web search and fetch.** Say when a source cannot be found. Never fill the gap from memory.
-3. **Never invent a fact, number, quote, customer or experience.** Use a placeholder and list it.
+3. **Never invent a fact, number, quote, customer or experience.** Use a placeholder and list it. Every format uses the same four: `[NEED: fact - question]`, `[NEED: stat - claim and where to look]`, `[NEED: quote - speaker and angle]`, `[NEED: story - what kind]`. Regulated disclosures and reviews use `[COMPLIANCE TBD: what]` (`references/compliance.md`). Use no other bracket style: the linter flags `[NEED: ...]`, `[COMPLIANCE TBD]`, `TK` and `TODO`, so an ad-hoc `[insert X]` would ship unflagged.
 4. **Never call a regulated-vertical draft publication-ready.** Name what a human expert or compliance reviewer still has to do.
 5. **Report honestly.** What was verified, what was not, what was skipped.
 
