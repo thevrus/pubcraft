@@ -51,10 +51,13 @@ These are working ranges, not minimums. Padding to length is itself a scaled-con
 
 - **Informational/definitional** ("What is X?"): 1,200–1,800 words. Direct answer in the first 60 words for AI Overview eligibility.
 - **Comparison** ("X vs. Y"): 1,800–2,800 words with a real comparison table, scenario examples, decision framework.
+- **Alternatives** ("best X alternatives"): 1,500–2,500 words. The reader is leaving a named product, so open with why people leave it, then give a ranked shortlist with a table, an honest "stay with X if…" section, and switching notes.
 - **How-to/process**: 1,500–2,500 words with numbered steps, screenshots, downloadable artifact.
 - **Transactional/product page**: 800–1,400 words. Heavy on specific eligibility and tradeoffs, light on filler.
 - **Pillar/hub guide**: 3,000–5,000 words, only when you have the depth.
 - **Original-data report**: 3,000–6,000 words when reporting on first-party data. See "Original-data articles" below.
+
+**Which page type to build first (product sites).** When a SaaS content plan offers alternatives, vs. and persona pages for the same competitors, default to the alternatives pages first unless you have demand data that says otherwise. In one SaaS site's first-party data (180 days to Dec 2026, counting only visitors who went on to open the product), each top alternatives page sent 3–5× more visitors into the product than the matching "X vs. Y" page. Persona and use-case pages ("X for students", "X for agencies") sent almost none. One site, not a law. Build a vs. page when "X vs. Y" has its own search demand, and a persona page only when that persona searches on its own terms or has a workflow the product page doesn't cover. Otherwise fold the material into the alternatives or product page (see the cannibalization check above).
 
 ## Original-data articles
 
