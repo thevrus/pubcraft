@@ -45,6 +45,8 @@ Two checks before you write a word. Both are cheap and both prevent a structural
 
 A quick proxy: two queries that share 7+ of the same top-10 URLs are the same intent and should be one page.
 
+**Which page type first (product sites).** When a plan offers alternatives, vs. and persona pages for the same competitors, start with the alternatives pages unless demand data says otherwise. In one SaaS site's data, alternatives pages sent 3–5× more visitors into the product than the matching vs. pages, and persona pages sent almost none (SOURCES.md). Build a vs. or persona page only on its own search demand or a workflow the product page doesn't cover; otherwise apply the resolutions above.
+
 ## Length by intent
 
 These are working ranges, not minimums. Padding to length is itself a scaled-content-abuse signal.
@@ -56,8 +58,6 @@ These are working ranges, not minimums. Padding to length is itself a scaled-con
 - **Transactional/product page**: 800–1,400 words. Heavy on specific eligibility and tradeoffs, light on filler.
 - **Pillar/hub guide**: 3,000–5,000 words, only when you have the depth.
 - **Original-data report**: 3,000–6,000 words when reporting on first-party data. See "Original-data articles" below.
-
-**Which page type to build first (product sites).** When a SaaS content plan offers alternatives, vs. and persona pages for the same competitors, default to the alternatives pages first unless you have demand data that says otherwise. In one SaaS site's first-party data (180 days to Dec 2026, counting only visitors who went on to open the product), each top alternatives page sent 3–5× more visitors into the product than the matching "X vs. Y" page. Persona and use-case pages ("X for students", "X for agencies") sent almost none. One site, not a law. Build a vs. page when "X vs. Y" has its own search demand, and a persona page only when that persona searches on its own terms or has a workflow the product page doesn't cover. Otherwise fold the material into the alternatives or product page (see the cannibalization check above).
 
 ## Original-data articles
 

@@ -275,8 +275,9 @@ Instrumentation:
   chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|grok\.com|deepseek\.com
   ```
 
+  Match `utm_source` too. ChatGPT links carry `utm_source=chatgpt.com`, and in one site's data almost none of those visits had a referrer (undocumented by OpenAI as of Dec 2026; see SOURCES.md). GA4 takes session source from `utm_source`, so the regex should still match there; verify in your property. Referrer-only tools (PostHog `$referring_domain`, server logs, CDN analytics) file these visits as direct. If a privacy sanitizer strips query strings before capture, read the UTMs first.
+
   Track sessions and conversions per engine; that's what converts the citation work into dollars.
-- **ChatGPT clicks may arrive with no referrer.** In one SaaS site's first-party data (Dec 2026), ChatGPT visits carried `utm_source=chatgpt.com`, and about 98% of them had an empty referrer, so they counted as direct. Treat this as likely, not universal: OpenAI's help center does not document the parameter as of Dec 2026. GA4 takes session source from `utm_source`, so the regex above should still match; verify in your property. Referrer-based tools miss these visits: PostHog's `$referring_domain`, server logs, CDN analytics. Match on `utm_source` there too. Otherwise ChatGPT traffic looks like it fell to zero. One more trap: a privacy sanitizer that strips query strings before capture deletes the UTM. Read it first.
 - **Google Search Console "Generative AI performance" report** (launched June 3, 2026) surfaces AI Overview / AI Mode impressions for the property — **impressions only, no clicks or query-level breakdown** yet. Treat it as a directional trend check, not a substitute for the manual prompt audit.
 - **Bing Webmaster Tools "AI Performance" report** (launched Feb 2026) gives the equivalent view for Copilot; check it alongside GSC.
 - **Brand-mention monitoring.** Profound, Otterly.ai, and AthenaHQ automate the manual audit for the brand-mention surface. Worth subscribing once GEO is a strategic channel rather than a side bet.

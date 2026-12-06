@@ -15,8 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`claude plugin eval` suite** (`evals/<case>/`, five cases: comparison, point edit, medical brief, medical draft after answers, voice match), a minimal `.claude-plugin/plugin.json`, and `.github/workflows/evals.yml` (manual dispatch only; model and cost-cap inputs). `evals/evals.json` is kept for skill-creator. See `evals/README.md` for the grader map and what is not machine-graded.
 
 ### Changed
-- **ChatGPT traffic measurement** (`references/geo.md` § "Measurement"): in one SaaS site's data, ChatGPT visits carried `utm_source=chatgpt.com` and almost never a referrer, so referrer-only analytics (PostHog `$referring_domain`, server logs, CDN analytics) file them as direct and show ChatGPT traffic as zero. Match on `utm_source` as well, and read UTMs before a query-string sanitizer strips them. Comes from first-party data; OpenAI does not document the parameter.
-- **Alternatives pages** (`references/seo-article.md`): a length/structure entry for "best X alternatives", plus "Which page type to build first". In one SaaS site's data, alternatives pages sent 3–5× more visitors into the product than the matching vs. pages, and persona/use-case pages sent almost none. Default to alternatives first; build vs. and persona pages on their own demand.
+- **AI-traffic measurement** (`references/geo.md` § "Measurement"): match AI engines on `utm_source` as well as referrer; ChatGPT visits arrive tagged `utm_source=chatgpt.com` with almost no referrer.
+- **Alternatives pages** (`references/seo-article.md`): length entry, and "Which page type first" (alternatives before vs. and persona pages unless demand data says otherwise).
 - **Skill description now triggers on editing a user's draft** ("tighten/edit/fix my draft post", "make this sound less AI"). The point-edit eval showed the skill fired in 0 of 3 runs on "tighten the intro"; after the change, 3 of 3, all graders passing (Sonnet, 2026-12-06). "When to use" gains the matching bullet.
 
 ## [0.9.0] — 2026-12-04
